@@ -1,0 +1,329 @@
+selskab,frekvens,dato,post,vaerdi,valuta
+edpr,aar,2022-12-31,Cash And Cash Equivalents,1170396000.0,EUR
+edpr,aar,2023-12-31,Cash And Cash Equivalents,1368853000.0,EUR
+edpr,aar,2024-12-31,Cash And Cash Equivalents,1194269000.0,EUR
+edpr,aar,2025-12-31,Cash And Cash Equivalents,1198833000.0,EUR
+edpr,aar,2022-12-31,Cash Cash Equivalents And Short Term Investments,1170396000.0,EUR
+edpr,aar,2023-12-31,Cash Cash Equivalents And Short Term Investments,1368853000.0,EUR
+edpr,aar,2024-12-31,Cash Cash Equivalents And Short Term Investments,1194269000.0,EUR
+edpr,aar,2025-12-31,Cash Cash Equivalents And Short Term Investments,1198833000.0,EUR
+edpr,aar,2022-12-31,Minority Interest,1545134000.0,EUR
+edpr,aar,2023-12-31,Minority Interest,1590169000.0,EUR
+edpr,aar,2024-12-31,Minority Interest,1272270000.0,EUR
+edpr,aar,2025-12-31,Minority Interest,1905842000.0,EUR
+edpr,aar,2022-12-31,Net Debt,5089861000.0,EUR
+edpr,aar,2023-12-31,Net Debt,5960084000.0,EUR
+edpr,aar,2024-12-31,Net Debt,8323013000.0,EUR
+edpr,aar,2025-12-31,Net Debt,8176425000.0,EUR
+edpr,aar,2022-12-31,Ordinary Shares Number,988815851.0,EUR
+edpr,aar,2023-12-31,Ordinary Shares Number,1040231721.0,EUR
+edpr,aar,2024-12-31,Ordinary Shares Number,1039855871.0,EUR
+edpr,aar,2025-12-31,Ordinary Shares Number,1051033116.0,EUR
+edpr,aar,2022-12-31,Share Issued,988815851.0,EUR
+edpr,aar,2023-12-31,Share Issued,1040231721.0,EUR
+edpr,aar,2024-12-31,Share Issued,1039855871.0,EUR
+edpr,aar,2025-12-31,Share Issued,1051033116.0,EUR
+edpr,aar,2022-12-31,Stockholders Equity,9025531000.0,EUR
+edpr,aar,2023-12-31,Stockholders Equity,11062257000.0,EUR
+edpr,aar,2024-12-31,Stockholders Equity,10703300000.0,EUR
+edpr,aar,2025-12-31,Stockholders Equity,10274378000.0,EUR
+edpr,aar,2022-12-31,Total Debt,7300078000.0,EUR
+edpr,aar,2023-12-31,Total Debt,8333442000.0,EUR
+edpr,aar,2024-12-31,Total Debt,10564313000.0,EUR
+edpr,aar,2025-12-31,Total Debt,10282105000.0,EUR
+edpr,kvartal,2025-06-30,Cash And Cash Equivalents,907962000.0,EUR
+edpr,kvartal,2025-12-31,Cash And Cash Equivalents,1198833000.0,EUR
+edpr,kvartal,2026-06-30,Cash And Cash Equivalents,562058000.0,EUR
+edpr,kvartal,2025-06-30,Cash Cash Equivalents And Short Term Investments,907962000.0,EUR
+edpr,kvartal,2025-12-31,Cash Cash Equivalents And Short Term Investments,1198833000.0,EUR
+edpr,kvartal,2026-06-30,Cash Cash Equivalents And Short Term Investments,562058000.0,EUR
+edpr,kvartal,2025-06-30,Minority Interest,1266158000.0,EUR
+edpr,kvartal,2025-12-31,Minority Interest,1905842000.0,EUR
+edpr,kvartal,2026-06-30,Minority Interest,1946900000.0,EUR
+edpr,kvartal,2025-06-30,Net Debt,9069743000.0,EUR
+edpr,kvartal,2025-12-31,Net Debt,8176425000.0,EUR
+edpr,kvartal,2026-06-30,Net Debt,8689127000.0,EUR
+edpr,kvartal,2025-06-30,Ordinary Shares Number,1051033116.0,EUR
+edpr,kvartal,2025-12-31,Ordinary Shares Number,1051033116.0,EUR
+edpr,kvartal,2026-06-30,Ordinary Shares Number,1059698965.0,EUR
+edpr,kvartal,2025-06-30,Share Issued,1051033116.0,EUR
+edpr,kvartal,2025-12-31,Share Issued,1051033116.0,EUR
+edpr,kvartal,2026-06-30,Share Issued,1059698965.0,EUR
+edpr,kvartal,2025-06-30,Stockholders Equity,10063904000.0,EUR
+edpr,kvartal,2025-12-31,Stockholders Equity,10274378000.0,EUR
+edpr,kvartal,2026-06-30,Stockholders Equity,10456340000.0,EUR
+edpr,kvartal,2025-06-30,Total Debt,10886632000.0,EUR
+edpr,kvartal,2025-12-31,Total Debt,10282105000.0,EUR
+edpr,kvartal,2026-06-30,Total Debt,10154750000.0,EUR
+iberdrola,aar,2022-12-31,Cash And Cash Equivalents,4608000000.0,EUR
+iberdrola,aar,2023-12-31,Cash And Cash Equivalents,3019000000.0,EUR
+iberdrola,aar,2024-12-31,Cash And Cash Equivalents,4082000000.0,EUR
+iberdrola,aar,2025-12-31,Cash And Cash Equivalents,3670000000.0,EUR
+iberdrola,aar,2022-12-31,Cash Cash Equivalents And Short Term Investments,4991000000.0,EUR
+iberdrola,aar,2023-12-31,Cash Cash Equivalents And Short Term Investments,3612000000.0,EUR
+iberdrola,aar,2024-12-31,Cash Cash Equivalents And Short Term Investments,4570000000.0,EUR
+iberdrola,aar,2025-12-31,Cash Cash Equivalents And Short Term Investments,5351000000.0,EUR
+iberdrola,aar,2022-12-31,Minority Interest,16995000000.0,EUR
+iberdrola,aar,2023-12-31,Minority Interest,17181000000.0,EUR
+iberdrola,aar,2024-12-31,Minority Interest,13926000000.0,EUR
+iberdrola,aar,2025-12-31,Minority Interest,13351000000.0,EUR
+iberdrola,aar,2022-12-31,Net Debt,43372000000.0,EUR
+iberdrola,aar,2023-12-31,Net Debt,56035000000.0,EUR
+iberdrola,aar,2024-12-31,Net Debt,50850000000.0,EUR
+iberdrola,aar,2025-12-31,Net Debt,50967000000.0,EUR
+iberdrola,aar,2022-12-31,Ordinary Shares Number,6182381442.0,EUR
+iberdrola,aar,2023-12-31,Ordinary Shares Number,6219353930.0,EUR
+iberdrola,aar,2024-12-31,Ordinary Shares Number,6273874902.0,EUR
+iberdrola,aar,2025-12-31,Ordinary Shares Number,6597551694.0,EUR
+iberdrola,aar,2022-12-31,Share Issued,6362094000.0,EUR
+iberdrola,aar,2023-12-31,Share Issued,6350278000.0,EUR
+iberdrola,aar,2024-12-31,Share Issued,6364251000.0,EUR
+iberdrola,aar,2025-12-31,Share Issued,6681227377.0,EUR
+iberdrola,aar,2022-12-31,Stockholders Equity,41119000000.0,EUR
+iberdrola,aar,2023-12-31,Stockholders Equity,43111000000.0,EUR
+iberdrola,aar,2024-12-31,Stockholders Equity,47125000000.0,EUR
+iberdrola,aar,2025-12-31,Stockholders Equity,50068000000.0,EUR
+iberdrola,aar,2022-12-31,Total Debt,50418000000.0,EUR
+iberdrola,aar,2023-12-31,Total Debt,61646000000.0,EUR
+iberdrola,aar,2024-12-31,Total Debt,57731000000.0,EUR
+iberdrola,aar,2025-12-31,Total Debt,57231000000.0,EUR
+iberdrola,kvartal,2025-06-30,Cash And Cash Equivalents,2365000000.0,EUR
+iberdrola,kvartal,2025-12-31,Cash And Cash Equivalents,3670000000.0,EUR
+iberdrola,kvartal,2026-03-31,Cash And Cash Equivalents,4872000000.0,EUR
+iberdrola,kvartal,2026-06-30,Cash And Cash Equivalents,3665000000.0,EUR
+iberdrola,kvartal,2026-09-30,Cash And Cash Equivalents,6634000000.0,EUR
+iberdrola,kvartal,2025-06-30,Cash Cash Equivalents And Short Term Investments,3343000000.0,EUR
+iberdrola,kvartal,2025-12-31,Cash Cash Equivalents And Short Term Investments,5351000000.0,EUR
+iberdrola,kvartal,2026-03-31,Cash Cash Equivalents And Short Term Investments,6331000000.0,EUR
+iberdrola,kvartal,2026-06-30,Cash Cash Equivalents And Short Term Investments,6609000000.0,EUR
+iberdrola,kvartal,2026-09-30,Cash Cash Equivalents And Short Term Investments,8727000000.0,EUR
+iberdrola,kvartal,2025-06-30,Minority Interest,5544000000.0,EUR
+iberdrola,kvartal,2025-12-31,Minority Interest,13351000000.0,EUR
+iberdrola,kvartal,2026-03-31,Minority Interest,3434000000.0,EUR
+iberdrola,kvartal,2026-06-30,Minority Interest,3345000000.0,EUR
+iberdrola,kvartal,2026-09-30,Minority Interest,4378000000.0,EUR
+iberdrola,kvartal,2025-06-30,Net Debt,51361000000.0,EUR
+iberdrola,kvartal,2025-12-31,Net Debt,50967000000.0,EUR
+iberdrola,kvartal,2026-03-31,Net Debt,52225000000.0,EUR
+iberdrola,kvartal,2026-06-30,Net Debt,55958000000.0,EUR
+iberdrola,kvartal,2026-09-30,Net Debt,54348000000.0,EUR
+iberdrola,kvartal,2025-09-30,Ordinary Shares Number,6681227377.0,EUR
+iberdrola,kvartal,2025-12-31,Ordinary Shares Number,6597551694.0,EUR
+iberdrola,kvartal,2026-03-31,Ordinary Shares Number,6647134087.0,EUR
+iberdrola,kvartal,2026-06-30,Ordinary Shares Number,6575000000.0,EUR
+iberdrola,kvartal,2026-09-30,Ordinary Shares Number,6672076022.0,EUR
+iberdrola,kvartal,2025-09-30,Share Issued,6681227377.0,EUR
+iberdrola,kvartal,2025-12-31,Share Issued,6681227377.0,EUR
+iberdrola,kvartal,2026-03-31,Share Issued,6757845603.0,EUR
+iberdrola,kvartal,2026-06-30,Share Issued,6575000000.0,EUR
+iberdrola,kvartal,2026-09-30,Share Issued,6673141516.0,EUR
+iberdrola,kvartal,2025-06-30,Stockholders Equity,53878000000.0,EUR
+iberdrola,kvartal,2025-12-31,Stockholders Equity,50068000000.0,EUR
+iberdrola,kvartal,2026-03-31,Stockholders Equity,59534000000.0,EUR
+iberdrola,kvartal,2026-06-30,Stockholders Equity,59100000000.0,EUR
+iberdrola,kvartal,2026-09-30,Stockholders Equity,58302000000.0,EUR
+iberdrola,kvartal,2025-06-30,Total Debt,56382000000.0,EUR
+iberdrola,kvartal,2025-12-31,Total Debt,57231000000.0,EUR
+iberdrola,kvartal,2026-03-31,Total Debt,59747000000.0,EUR
+iberdrola,kvartal,2026-06-30,Total Debt,62465000000.0,EUR
+iberdrola,kvartal,2026-09-30,Total Debt,63837000000.0,EUR
+orsted,aar,2022-12-31,Cash And Cash Equivalents,16178000000.0,DKK
+orsted,aar,2023-12-31,Cash And Cash Equivalents,10145000000.0,DKK
+orsted,aar,2024-12-31,Cash And Cash Equivalents,23126000000.0,DKK
+orsted,aar,2025-12-31,Cash And Cash Equivalents,53448000000.0,DKK
+orsted,aar,2022-12-31,Cash Cash Equivalents And Short Term Investments,40606000000.0,DKK
+orsted,aar,2023-12-31,Cash Cash Equivalents And Short Term Investments,39660000000.0,DKK
+orsted,aar,2024-12-31,Cash Cash Equivalents And Short Term Investments,33255000000.0,DKK
+orsted,aar,2025-12-31,Cash Cash Equivalents And Short Term Investments,87083000000.0,DKK
+orsted,aar,2022-12-31,Minority Interest,3996000000.0,DKK
+orsted,aar,2023-12-31,Minority Interest,1906000000.0,DKK
+orsted,aar,2024-12-31,Minority Interest,10391000000.0,DKK
+orsted,aar,2025-12-31,Minority Interest,8268000000.0,DKK
+orsted,aar,2022-12-31,Net Debt,47103000000.0,DKK
+orsted,aar,2023-12-31,Net Debt,69475000000.0,DKK
+orsted,aar,2024-12-31,Net Debt,64582000000.0,DKK
+orsted,aar,2025-12-31,Net Debt,45414000000.0,DKK
+orsted,aar,2022-12-31,Ordinary Shares Number,756073626.0,DKK
+orsted,aar,2023-12-31,Ordinary Shares Number,756080031.0,DKK
+orsted,aar,2024-12-31,Ordinary Shares Number,756088068.0,DKK
+orsted,aar,2025-12-31,Ordinary Shares Number,1321059155.0,DKK
+orsted,aar,2022-12-31,Share Issued,756351322.0,DKK
+orsted,aar,2023-12-31,Share Issued,756351322.0,DKK
+orsted,aar,2024-12-31,Share Issued,756351322.0,DKK
+orsted,aar,2025-12-31,Share Issued,1321197680.0,DKK
+orsted,aar,2022-12-31,Stockholders Equity,91536000000.0,DKK
+orsted,aar,2023-12-31,Stockholders Equity,75885000000.0,DKK
+orsted,aar,2024-12-31,Stockholders Equity,83093000000.0,DKK
+orsted,aar,2025-12-31,Stockholders Equity,140673000000.0,DKK
+orsted,aar,2022-12-31,Total Debt,71547000000.0,DKK
+orsted,aar,2023-12-31,Total Debt,88046000000.0,DKK
+orsted,aar,2024-12-31,Total Debt,96618000000.0,DKK
+orsted,aar,2025-12-31,Total Debt,107857000000.0,DKK
+orsted,kvartal,2025-06-30,Cash And Cash Equivalents,12004000000.0,DKK
+orsted,kvartal,2025-12-31,Cash And Cash Equivalents,53448000000.0,DKK
+orsted,kvartal,2026-03-31,Cash And Cash Equivalents,28036000000.0,DKK
+orsted,kvartal,2026-06-30,Cash And Cash Equivalents,20510000000.0,DKK
+orsted,kvartal,2026-09-30,Cash And Cash Equivalents,13519000000.0,DKK
+orsted,kvartal,2025-06-30,Cash Cash Equivalents And Short Term Investments,24722000000.0,DKK
+orsted,kvartal,2025-12-31,Cash Cash Equivalents And Short Term Investments,87083000000.0,DKK
+orsted,kvartal,2026-03-31,Cash Cash Equivalents And Short Term Investments,78737000000.0,DKK
+orsted,kvartal,2026-06-30,Cash Cash Equivalents And Short Term Investments,80615000000.0,DKK
+orsted,kvartal,2026-09-30,Cash Cash Equivalents And Short Term Investments,76620000000.0,DKK
+orsted,kvartal,2025-06-30,Minority Interest,9376000000.0,DKK
+orsted,kvartal,2025-12-31,Minority Interest,8268000000.0,DKK
+orsted,kvartal,2026-03-31,Minority Interest,8498000000.0,DKK
+orsted,kvartal,2026-06-30,Minority Interest,8332000000.0,DKK
+orsted,kvartal,2026-09-30,Minority Interest,8450000000.0,DKK
+orsted,kvartal,2025-06-30,Net Debt,70744000000.0,DKK
+orsted,kvartal,2025-12-31,Net Debt,45414000000.0,DKK
+orsted,kvartal,2026-03-31,Net Debt,61022000000.0,DKK
+orsted,kvartal,2026-06-30,Net Debt,70623000000.0,DKK
+orsted,kvartal,2026-09-30,Net Debt,89226000000.0,DKK
+orsted,kvartal,2025-09-30,Ordinary Shares Number,756088069.0,DKK
+orsted,kvartal,2025-12-31,Ordinary Shares Number,1321059155.0,DKK
+orsted,kvartal,2026-03-31,Ordinary Shares Number,1321062000.0,DKK
+orsted,kvartal,2026-06-30,Ordinary Shares Number,1321062000.0,DKK
+orsted,kvartal,2026-09-30,Ordinary Shares Number,1321062000.0,DKK
+orsted,kvartal,2025-09-30,Share Issued,756351323.0,DKK
+orsted,kvartal,2025-12-31,Share Issued,1321197680.0,DKK
+orsted,kvartal,2026-03-31,Share Issued,1321200525.0,DKK
+orsted,kvartal,2026-06-30,Share Issued,1321200525.0,DKK
+orsted,kvartal,2026-09-30,Share Issued,1321200525.0,DKK
+orsted,kvartal,2025-06-30,Stockholders Equity,88043000000.0,DKK
+orsted,kvartal,2025-12-31,Stockholders Equity,140673000000.0,DKK
+orsted,kvartal,2026-03-31,Stockholders Equity,142300000000.0,DKK
+orsted,kvartal,2026-06-30,Stockholders Equity,143925000000.0,DKK
+orsted,kvartal,2026-09-30,Stockholders Equity,140570000000.0,DKK
+orsted,kvartal,2025-06-30,Total Debt,90855000000.0,DKK
+orsted,kvartal,2025-12-31,Total Debt,107857000000.0,DKK
+orsted,kvartal,2026-03-31,Total Debt,98264000000.0,DKK
+orsted,kvartal,2026-06-30,Total Debt,101406000000.0,DKK
+orsted,kvartal,2026-09-30,Total Debt,114406000000.0,DKK
+rwe,aar,2022-12-31,Cash And Cash Equivalents,6988000000.0,EUR
+rwe,aar,2023-12-31,Cash And Cash Equivalents,6917000000.0,EUR
+rwe,aar,2024-12-31,Cash And Cash Equivalents,5090000000.0,EUR
+rwe,aar,2025-12-31,Cash And Cash Equivalents,7734000000.0,EUR
+rwe,aar,2022-12-31,Cash Cash Equivalents And Short Term Investments,20456000000.0,EUR
+rwe,aar,2023-12-31,Cash Cash Equivalents And Short Term Investments,14641000000.0,EUR
+rwe,aar,2024-12-31,Cash Cash Equivalents And Short Term Investments,11941000000.0,EUR
+rwe,aar,2025-12-31,Cash Cash Equivalents And Short Term Investments,13349000000.0,EUR
+rwe,aar,2022-12-31,Minority Interest,1703000000.0,EUR
+rwe,aar,2023-12-31,Minority Interest,1571000000.0,EUR
+rwe,aar,2024-12-31,Minority Interest,2074000000.0,EUR
+rwe,aar,2025-12-31,Minority Interest,7183000000.0,EUR
+rwe,aar,2022-12-31,Net Debt,8633000000.0,EUR
+rwe,aar,2023-12-31,Net Debt,4832000000.0,EUR
+rwe,aar,2024-12-31,Net Debt,8469000000.0,EUR
+rwe,aar,2025-12-31,Net Debt,6450000000.0,EUR
+rwe,aar,2022-12-31,Ordinary Shares Number,676220048.0,EUR
+rwe,aar,2023-12-31,Ordinary Shares Number,743841217.0,EUR
+rwe,aar,2024-12-31,Ordinary Shares Number,739392848.0,EUR
+rwe,aar,2025-12-31,Ordinary Shares Number,713564711.0,EUR
+rwe,aar,2022-12-31,Share Issued,676220048.0,EUR
+rwe,aar,2023-12-31,Share Issued,743841217.0,EUR
+rwe,aar,2024-12-31,Share Issued,743841217.0,EUR
+rwe,aar,2025-12-31,Share Issued,743841217.0,EUR
+rwe,aar,2022-12-31,Stockholders Equity,27576000000.0,EUR
+rwe,aar,2023-12-31,Stockholders Equity,32033000000.0,EUR
+rwe,aar,2024-12-31,Stockholders Equity,31549000000.0,EUR
+rwe,aar,2025-12-31,Stockholders Equity,34381000000.0,EUR
+rwe,aar,2022-12-31,Total Debt,15621000000.0,EUR
+rwe,aar,2023-12-31,Total Debt,13662000000.0,EUR
+rwe,aar,2024-12-31,Total Debt,15790000000.0,EUR
+rwe,aar,2025-12-31,Total Debt,17009000000.0,EUR
+rwe,kvartal,2025-09-30,Cash And Cash Equivalents,3054000000.0,EUR
+rwe,kvartal,2025-12-31,Cash And Cash Equivalents,7734000000.0,EUR
+rwe,kvartal,2026-03-31,Cash And Cash Equivalents,6861000000.0,EUR
+rwe,kvartal,2026-06-30,Cash And Cash Equivalents,6106000000.0,EUR
+rwe,kvartal,2026-09-30,Cash And Cash Equivalents,4504000000.0,EUR
+rwe,kvartal,2025-09-30,Cash Cash Equivalents And Short Term Investments,8900000000.0,EUR
+rwe,kvartal,2025-12-31,Cash Cash Equivalents And Short Term Investments,13349000000.0,EUR
+rwe,kvartal,2026-03-31,Cash Cash Equivalents And Short Term Investments,12955000000.0,EUR
+rwe,kvartal,2026-06-30,Cash Cash Equivalents And Short Term Investments,12824000000.0,EUR
+rwe,kvartal,2026-09-30,Cash Cash Equivalents And Short Term Investments,10451000000.0,EUR
+rwe,kvartal,2025-09-30,Minority Interest,3664000000.0,EUR
+rwe,kvartal,2025-12-31,Minority Interest,7183000000.0,EUR
+rwe,kvartal,2026-03-31,Minority Interest,7537000000.0,EUR
+rwe,kvartal,2026-06-30,Minority Interest,7986000000.0,EUR
+rwe,kvartal,2026-09-30,Minority Interest,8442000000.0,EUR
+rwe,kvartal,2025-12-31,Net Debt,6450000000.0,EUR
+rwe,kvartal,2025-09-30,Ordinary Shares Number,726081547.0,EUR
+rwe,kvartal,2025-12-31,Ordinary Shares Number,713564711.0,EUR
+rwe,kvartal,2026-03-31,Ordinary Shares Number,713564711.0,EUR
+rwe,kvartal,2026-06-30,Ordinary Shares Number,779985169.0,EUR
+rwe,kvartal,2026-09-30,Ordinary Shares Number,779985169.0,EUR
+rwe,kvartal,2025-09-30,Share Issued,726081547.0,EUR
+rwe,kvartal,2025-12-31,Share Issued,743841217.0,EUR
+rwe,kvartal,2026-03-31,Share Issued,713564711.0,EUR
+rwe,kvartal,2026-06-30,Share Issued,779985169.0,EUR
+rwe,kvartal,2026-09-30,Share Issued,779985169.0,EUR
+rwe,kvartal,2025-09-30,Stockholders Equity,34005000000.0,EUR
+rwe,kvartal,2025-12-31,Stockholders Equity,34381000000.0,EUR
+rwe,kvartal,2026-03-31,Stockholders Equity,35284000000.0,EUR
+rwe,kvartal,2026-06-30,Stockholders Equity,39620000000.0,EUR
+rwe,kvartal,2026-09-30,Stockholders Equity,38145000000.0,EUR
+rwe,kvartal,2025-12-31,Total Debt,17009000000.0,EUR
+sse,aar,2023-03-31,Cash And Cash Equivalents,891800000.0,GBP
+sse,aar,2024-03-31,Cash And Cash Equivalents,1035900000.0,GBP
+sse,aar,2025-03-31,Cash And Cash Equivalents,1090500000.0,GBP
+sse,aar,2026-03-31,Cash And Cash Equivalents,1542900000.0,GBP
+sse,aar,2023-03-31,Cash Cash Equivalents And Short Term Investments,891800000.0,GBP
+sse,aar,2024-03-31,Cash Cash Equivalents And Short Term Investments,1035900000.0,GBP
+sse,aar,2025-03-31,Cash Cash Equivalents And Short Term Investments,1090500000.0,GBP
+sse,aar,2026-03-31,Cash Cash Equivalents And Short Term Investments,1542900000.0,GBP
+sse,aar,2023-03-31,Minority Interest,649100000.0,GBP
+sse,aar,2024-03-31,Minority Interest,554900000.0,GBP
+sse,aar,2025-03-31,Minority Interest,628800000.0,GBP
+sse,aar,2026-03-31,Minority Interest,751600000.0,GBP
+sse,aar,2023-03-31,Net Debt,7607600000.0,GBP
+sse,aar,2024-03-31,Net Debt,7696200000.0,GBP
+sse,aar,2025-03-31,Net Debt,9058900000.0,GBP
+sse,aar,2026-03-31,Net Debt,8121600000.0,GBP
+sse,aar,2023-03-31,Ordinary Shares Number,1090300000.0,GBP
+sse,aar,2024-03-31,Ordinary Shares Number,1086531961.0,GBP
+sse,aar,2025-03-31,Ordinary Shares Number,1099601596.0,GBP
+sse,aar,2026-03-31,Ordinary Shares Number,1206080070.0,GBP
+sse,aar,2023-03-31,Share Issued,1093900000.0,GBP
+sse,aar,2024-03-31,Share Issued,1096238489.0,GBP
+sse,aar,2025-03-31,Share Issued,1111159424.0,GBP
+sse,aar,2026-03-31,Share Issued,1215471728.0,GBP
+sse,aar,2023-03-31,Stockholders Equity,10434100000.0,GBP
+sse,aar,2024-03-31,Stockholders Equity,11248200000.0,GBP
+sse,aar,2025-03-31,Stockholders Equity,12064000000.0,GBP
+sse,aar,2026-03-31,Stockholders Equity,15649700000.0,GBP
+sse,aar,2023-03-31,Total Debt,8905300000.0,GBP
+sse,aar,2024-03-31,Total Debt,9139600000.0,GBP
+sse,aar,2025-03-31,Total Debt,10604400000.0,GBP
+sse,aar,2026-03-31,Total Debt,10121200000.0,GBP
+sse,kvartal,2025-03-31,Cash And Cash Equivalents,1090500000.0,GBP
+sse,kvartal,2025-09-30,Cash And Cash Equivalents,433300000.0,GBP
+sse,kvartal,2026-03-31,Cash And Cash Equivalents,1542900000.0,GBP
+sse,kvartal,2026-09-30,Cash And Cash Equivalents,1541400000.0,GBP
+sse,kvartal,2025-03-31,Cash Cash Equivalents And Short Term Investments,1090500000.0,GBP
+sse,kvartal,2025-09-30,Cash Cash Equivalents And Short Term Investments,433300000.0,GBP
+sse,kvartal,2026-03-31,Cash Cash Equivalents And Short Term Investments,1542900000.0,GBP
+sse,kvartal,2026-09-30,Cash Cash Equivalents And Short Term Investments,1541400000.0,GBP
+sse,kvartal,2025-03-31,Minority Interest,628800000.0,GBP
+sse,kvartal,2025-09-30,Minority Interest,695400000.0,GBP
+sse,kvartal,2026-03-31,Minority Interest,751600000.0,GBP
+sse,kvartal,2026-09-30,Minority Interest,870100000.0,GBP
+sse,kvartal,2025-03-31,Net Debt,9058900000.0,GBP
+sse,kvartal,2025-09-30,Net Debt,9573000000.0,GBP
+sse,kvartal,2026-03-31,Net Debt,8121600000.0,GBP
+sse,kvartal,2026-09-30,Net Debt,9291500000.0,GBP
+sse,kvartal,2025-03-31,Ordinary Shares Number,1099601596.0,GBP
+sse,kvartal,2025-09-30,Ordinary Shares Number,1101147349.0,GBP
+sse,kvartal,2026-03-31,Ordinary Shares Number,1206080070.0,GBP
+sse,kvartal,2026-09-30,Ordinary Shares Number,1214765183.0,GBP
+sse,kvartal,2025-03-31,Share Issued,1111159424.0,GBP
+sse,kvartal,2025-09-30,Share Issued,1112528692.0,GBP
+sse,kvartal,2026-03-31,Share Issued,1215471728.0,GBP
+sse,kvartal,2026-09-30,Share Issued,1223926985.0,GBP
+sse,kvartal,2025-03-31,Stockholders Equity,12064000000.0,GBP
+sse,kvartal,2025-09-30,Stockholders Equity,12923600000.0,GBP
+sse,kvartal,2026-03-31,Stockholders Equity,15649700000.0,GBP
+sse,kvartal,2026-09-30,Stockholders Equity,16202300000.0,GBP
+sse,kvartal,2025-03-31,Total Debt,10604400000.0,GBP
+sse,kvartal,2025-09-30,Total Debt,10467900000.0,GBP
+sse,kvartal,2026-03-31,Total Debt,10121200000.0,GBP
+sse,kvartal,2026-09-30,Total Debt,11526700000.0,GBP
