@@ -1,0 +1,19 @@
+isin,type,valuta,nominel_mio,kupon_pct,udstedt,forfald,foerste_call,foerste_nulstilling,referencerente,margin_foerste_nulstilling_bp,step_up_1_dato,margin_efter_step_up_1_bp,step_up_2_dato,margin_efter_step_up_2_bp,kilde
+XS2010036874,hybrid,EUR,600,1.750,2019-12-09,3019-12-09,2027-09-09,2027-12-09,5Y EUR mid-swap,195.2,2032-12-09,220.2,2047-12-09,295.2,hybrid_2019_prospekt.pdf og hybrid_2019_termsheet.pdf
+XS2293075680,hybrid,EUR,500,1.500,2021-02-18,3021-02-18,2030-08-18,2031-02-18,5Y EUR mid-swap,186.0,2031-02-18,186.0,2051-02-18,261.0,hybrid_2021_prospekt.pdf (step-up 25 bp allerede ved første nulstilling)
+XS2293681685,hybrid,GBP,425,2.500,2021-02-18,3021-02-18,2032-08-18,2033-02-18,5Y benchmark gilt,213.6,2033-02-18,213.6,2053-02-18,288.6,hybrid_2021_prospekt.pdf (step-up 25 bp allerede ved første nulstilling)
+XS2563353361,hybrid,EUR,500,5.250,2022-12-08,3022-12-08,2028-09-08,2028-12-08,5Y EUR mid-swap,261.9,2033-12-08,286.9,2048-12-08,361.9,hybrid_2022_prospekt.pdf og hybrid_2022_termsheet.pdf
+XS2778385240,hybrid,EUR,750,5.125,2024-03-14,3024-03-14,2029-09-14,2029-12-14,5Y EUR mid-swap,259.0,2034-12-14,284.0,2049-12-14,359.0,hybrid_2024_termsheet.pdf (re-offer 99.417 / 5.250 pct.)
+XS2490471807,senior,EUR,600,2.250,2022-06-14,2028-06-14,,,,,,,,,senior_eur_2028_2250_final_terms.pdf
+XS2635408599,senior,EUR,100,3.625,2023-06-08,2028-06-08,,,,,,,,,senior_eur_2028_3625_final_terms.pdf (blå obligation)
+XS1721760541,senior,EUR,750,1.500,2017-11-24,2029-11-26,,,,,,,,,senior_eur_2029_1500_final_terms.pdf
+XS2591029876,senior,EUR,600,3.750,2023-03-01,2030-03-01,,,,,,,,,senior_eur_2030_3750_final_terms.pdf
+XS2531569965,senior,EUR,900,3.250,2022-09-13,2031-09-13,,,,,,,,,senior_eur_2031_3250_final_terms.pdf
+XS2490472102,senior,EUR,750,2.875,2022-06-14,2033-06-14,,,,,,,,,senior_eur_2033_2875_final_terms.pdf
+XS2591032235,senior,EUR,700,4.125,2023-03-01,2035-03-01,,,,,,,,,senior_eur_2035_4125_final_terms.pdf
+XS1997070781,senior,GBP,350,2.125,2019-05-16,2027-05-17,,,,,,,,,orsted.com/en/investors/debt/outstanding-bonds
+XS0730243150,senior,GBP,750,4.875,2012-01-12,2032-01-12,,,,,,,,,orsted.com/en/investors/debt/outstanding-bonds
+XS1997070864,senior,GBP,300,2.500,2019-05-16,2033-05-16,,,,,,,,,orsted.com/en/investors/debt/outstanding-bonds
+XS2531570039,senior,GBP,375,5.125,2022-09-13,2034-09-13,,,,,,,,,orsted.com/en/investors/debt/outstanding-bonds
+XS0499449261,senior,GBP,500,5.750,2010-04-09,2040-04-09,,,,,,,,,orsted.com/en/investors/debt/outstanding-bonds
+XS2531570112,senior,GBP,575,5.375,2022-09-13,2042-09-13,,,,,,,,,orsted.com/en/investors/debt/outstanding-bonds
