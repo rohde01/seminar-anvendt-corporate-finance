@@ -1,0 +1,205 @@
+\section{Kapitalomkostning: beta, gæld, hybrid og WACC}
+\label{sec:kapitalomkostning}
+
+Afsnittet besvarer det første underspørgsmål. Vi estimerer Ørsteds WACC pr.\ 30.\ september 2026 og sammenholder den med Ørsteds egne diskonteringsrenter og med den kapitalomkostning, som aktiekursen implicit afspejler. Alle satser er i EUR med årlig forrentning. Kronen er bundet til euroen, og Ørsteds obligationer og hybrider er primært udstedt i EUR. Hybridkapitalen behandles som en selvstændig kapitalkilde med egen pris og egen beta:
+\begin{equation}
+  \text{WACC} = \frac{E}{V}\,k_E + \frac{H}{V}\,k_H\,(1-t) + \frac{D}{V}\,k_D\,(1-t),
+  \label{eq:wacc}
+\end{equation}
+hvor $E$ er egenkapitalen, $H$ hybridkapitalen, $D$ nettorentebærende gæld og $V = E + H + D$. Skattesatsen $t$ er den danske selskabsskat på \skat{} pct. Hybridkuponerne er fradragsberettigede. Prospekterne giver Ørsted ret til at indfri, hvis fradraget for kuponerne som renteudgift bortfalder, og derfor indgår $k_H$ efter skat. Bureauernes opdeling af hybriden i 50 pct.\ egenkapital og 50 pct.\ gæld er en kreditvurdering og ikke en prissætning. Den bruges derfor ikke som vægte i \eqref{eq:wacc}, men vi vender tilbage til den som sammenligning i afsnit~\ref{sec:hybridomkostning}.
+
+\subsection{Risikofri rente}
+
+Vi bruger den 10-årige nulkuponrente fra ECB's AAA-kurve. Den var \rfKont{} pct.\ med kontinuerlig forrentning den 30.\ september 2026, svarende til \rf{} pct.\ med årlig forrentning. Den tyske 10-årige nulkuponrente var \rfBund{} pct., så valget af kurve betyder intet. Løbetiden på 10 år følger \citet{koller2020} og passer til de lange pengestrømme fra havvindmølleparker. Den passer også til Damodarans implicitte markedsrisikopræmie, som er målt mod en 10-årig statsobligation.
+
+\subsection{Markedsrisikopræmie}
+
+Tabel~\ref{tab:mrp} viser tre tilgange. De implicitte estimater fra \citet{damodaran2026} giver i gennemsnit \mrpImplicit{} pct. De historiske merafkast for Europa fra \citet{french2026} giver \mrpHistorisk{} pct.\ i gennemsnit af det aritmetiske og det geometriske estimat, og surveyen fra \citet{fernandez2025} giver \mrpSurvey{} pct.\ for Danmark. Vi bruger gennemsnittet af de tre tilgange rundet til \mrp{} pct.
+
+Alle tre estimater har svagheder. Damodarans implicitte præmie er beregnet på S\&P 500 og ikke på et europæisk indeks. French' data er i USD og målt mod amerikanske statsveksler. Fernandez' danske tal bygger på 17 svar. Usikkerheden på markedsrisikopræmien er derfor mindst et halvt procentpoint i hver retning, og vi viser følsomheden i afsnit~\ref{sec:wacc}.
+
+\begin{table}[ht]
+  \centering\small
+  \caption{Estimater af markedsrisikopræmien}
+  \label{tab:mrp}
+  \input{opgave/tabeller/mrp}
+  \tabelnote{Damodarans implicitte præmie for S\&P 500 er beregnet med kurser ved udgangen af september 2026. Præmien for et modent marked er hans udgangspunkt for Danmark, der har landerisikopræmie nul. French' europæiske markedsfaktor er i USD fra juli 1990 til september 2026.}
+\end{table}
+
+\subsection{Beta}
+
+\subsubsection*{Ørsteds egen beta}
+
+Tabel~\ref{tab:beta_orsted} viser Ørsteds egenkapitalbeta estimeret med OLS på merafkast og Newey-West-standardfejl \citep{newey1987}. Afkastene er totalafkast korrigeret for fortegningsemissionen med Nasdaqs faktor på 1,79922. Over hele perioden er betaen mod MSCI Europe 0,84 på ugentlige afkast. Den steg fra 0,77 før august 2023 til 1,18 under krisen i de amerikanske projekter og faldt tilbage til 0,69 efter emissionen. Figur~\ref{fig:rullende_beta} viser samme forløb med et rullende vindue på 104 uger. Betaen toppede med \rullendeMaks{} i \rullendeMaksDato{} og var \rullendeSidst{} ved cut-off.
+
+\begin{table}[ht]
+  \centering\small
+  \caption{Ørsteds egenkapitalbeta}
+  \label{tab:beta_orsted}
+  \input{opgave/tabeller/beta_orsted}
+  \tabelnote{OLS af Ørsteds merafkast på markedets merafkast. Newey-West-standardfejl i parentes med 4 lags for ugentlige og 3 lags for månedlige afkast. MSCI Europe er gross return i EUR, OMXC er OMX Copenhagen GI i DKK. $R^2$ og $n$ gælder ugentlige afkast mod MSCI Europe. Perioden efter emissionen har for få måneder til en månedlig beta.}
+\end{table}
+
+\begin{figure}[ht]
+  \centering
+  \includegraphics[width=\linewidth]{opgave/figurer/rullende_beta.pdf}
+  \caption{Rullende beta mod MSCI Europe på ugentlige afkast. De stiplede linjer markerer advarslen om nedskrivninger i USA 29.\ august 2023 og annonceringen af emissionen 11.\ august 2025.}
+  \label{fig:rullende_beta}
+\end{figure}
+
+Tre forhold gør det svært at bruge Ørsteds egen beta direkte. For det første forklarer markedet kun en lille del af aktiens udsving. $R^2$ var \rToFoer{} pct.\ før august 2023 og \rToEfter{} pct.\ efter emissionen. Den årlige volatilitet steg fra \volFoer{} til \volEfter{} pct., men den idiosynkratiske volatilitet steg næsten lige så meget, fra \idioVolFoer{} til \idioVolEfter{} pct. Ørsteds risiko er altså vokset, men stigningen er overvejende selskabsspecifik og kan diversificeres væk. Den skal efter CAPM ikke prissættes i kapitalomkostningen. Den skal i stedet indgå i pengestrømmene som scenarier, sådan som afgrænsningen lægger op til for den amerikanske politiske risiko. Det modsiger delvist vores udgangshypotese om, at en historisk beta undervurderer den risiko, investorerne kræver betaling for. Vi vender tilbage til hypotesen med den implicitte kapitalomkostning i afsnit~\ref{sec:icc}.
+
+For det andet er betaen efter emissionen meget upræcis. Standardfejlen på 0,51 betyder, at data ikke kan afvise en beta på hverken 0,2 eller 1,5. Tabel~\ref{tab:beta_brud} viser, at hverken Chow-testen ved krisen i 2023 eller ved emissionen i 2025 kan afvise en uændret beta mod MSCI Europe. Andrews' sup-F-test med ukendt bruddato \citep{andrews1993} finder det største brud i oktober 2020, men teststørrelsen på 5,55 er under den kritiske værdi på \supFkritiskFem{} ved 5 pct.\ signifikans. Data giver altså ikke belæg for, at rekapitaliseringen har ændret Ørsteds systematiske risiko varigt.
+
+\begin{table}[ht]
+  \centering\small
+  \caption{Test for strukturelle brud i Ørsteds beta}
+  \label{tab:beta_brud}
+  \input{opgave/tabeller/beta_brud}
+  \tabelnote{For Chow-testene viser første kolonne under hvert marked F-teststørrelsen og anden kolonne p-værdien fra en Wald-test med Newey-West-kovarians. Begge tester konstant og beta under ét. For sup-F-testen viser anden kolonne den estimerede bruddato. De kritiske værdier er simuleret ud fra den asymptotiske fordeling med 15 pct.\ trimning og er \supFkritiskFem{} ved 5 pct.\ og \supFkritiskEt{} ved 1 pct. * angiver signifikans ved 5 pct.}
+\end{table}
+
+For det tredje er OMXC GI et dårligt markedsindeks for Ørsted. Mod det danske indeks falder betaen fra 1,00 før 2023 til 0,14 efter emissionen, og sup-F-testen finder et signifikant brud i oktober 2023. Bruddet skyldes efter vores vurdering indekset og ikke Ørsted. Det danske aktiemarked er domineret af få store selskaber, især Novo Nordisk, hvis kursudsving intet har med Ørsted at gøre. For en investor med en veldiversificeret europæisk portefølje er MSCI Europe den relevante markedsportefølje, og kronens binding til euroen gør valutarisikoen ubetydelig. Vi bruger derfor MSCI Europe.
+
+\subsubsection*{Gældens og hybridernes beta}
+
+For at fjerne gearingen fra betaerne skal vi kende betaen på gælden og hybriderne. Vi estimerer dem direkte på Ørsteds egne obligationer. Tabel~\ref{tab:obligationsbetaer} viser betaer for en ligevægtet portefølje af de seks EUR-seniorobligationer og de fire EUR-hybrider med ugentlige totalafkast inklusive påløbne renter. Kurserne fra Börse Frankfurt er overvejende market maker-kurser, som kan halte efter markedet. Vi bruger derfor også Dimsons beta, der lægger en uges forsinket markedsafkast til \citep{dimson1979}. Over de seneste fem år er gældens beta $\beta_D = \betaD$ og hybridernes $\beta_H = \betaH$. Hybriderne ligger som ventet mellem gæld og egenkapital, men tættest på gælden.
+
+\begin{table}[ht]
+  \centering\small
+  \caption{Betaer for Ørsteds seniorobligationer og hybrider}
+  \label{tab:obligationsbetaer}
+  \input{opgave/tabeller/obligationsbetaer}
+  \tabelnote{Ugentlige merafkast for ligevægtede porteføljer af Ørsteds EUR-obligationer mod MSCI Europe. Dimson-betaen er summen af koefficienterne på samtidigt og en uge forsinket markedsafkast. Newey-West-standardfejl i parentes. Seniorserien starter i december 2017 og hybridserien i december 2019.}
+\end{table}
+
+\subsubsection*{Aktivbeta for peers og Ørsted}
+
+Aktivbetaen beregnes som det vægtede gennemsnit af betaerne på kapitalkilderne,
+\begin{equation}
+  \beta_A = \frac{E}{V}\,\beta_E + \frac{H}{V}\,\beta_H + \frac{D}{V}\,\beta_D,
+  \label{eq:aktivbeta}
+\end{equation}
+hvor vægtene er markedsværdier i gennemsnit over estimationsvinduet. Formlen svarer til \citet{harris1985} og forudsætter, at selskabet holder gearingen nogenlunde konstant, så skatteskjoldet har samme risiko som driften. Det er også den formel, \citet{koller2020} anbefaler. Peers' nettogæld er opgjort efter selskabernes egne definitioner fra årsrapporterne, og hybriderne er trukket ud og behandlet som $H$. RWE's nettogæld rummer pensioner og hensættelser til atomaffald, som er gældslignende forpligtelser. Ørsteds vægte er beregnet pr.\ kvartal ud fra nøgletalsarket.
+
+Tabel~\ref{tab:aktivbeta} viser resultatet. På ugentlige afkast over fem år er peers' gennemsnitlige aktivbeta \betaApeers{} med en spredning på \betaApeersSd{} mellem selskaberne. Ørsteds egen aktivbeta er \betaAorsted{} med en standardfejl på \betaAorstedSe. Det er plausibelt, at Ørsted ligger over Iberdrola, hvis regulerede elnet giver stabil indtjening, og tæt på EDPR, der som Ørsted er et rent vedvarende energiselskab med stor anlægsaktivitet.
+
+Vi kombinerer de to kilder med \citet{vasicek1973}. Peers' gennemsnit og spredning er prior, og Ørsteds egen aktivbeta vægtes efter sin præcision. Ørsted får en vægt på \vaegtOrsted{} pct., og den samlede aktivbeta bliver $\beta_A = \betaA$ med en standardfejl på \betaAse. Blume-justeringen \citep{blume1971} bruges ikke, fordi den trækker mod 1, som er markedets beta og ikke en forsyningsvirksomheds. De øvrige vinduer i tabellen giver Vasicek-betaer mellem 0,56 og 0,60, så valget af fem år med ugentlige afkast ligger i den høje ende. Vi foretrækker det, fordi det rummer både krisen og perioden efter emissionen.
+
+\begin{table}[ht]
+  \centering\small
+  \caption{Egenkapitalbetaer og aktivbetaer}
+  \label{tab:aktivbeta}
+  \input{opgave/tabeller/aktivbeta}
+  \tabelnote{$\beta_E$ er OLS-betaen mod MSCI Europe i EUR. $D/V$ og $H/V$ er gennemsnit af markedsvægte på balancedagene i vinduet. $\beta_A$ er beregnet med \eqref{eq:aktivbeta} og $\beta_D = \betaD$ og $\beta_H = \betaH$. For peers' gennemsnit viser sidste kolonne spredningen mellem selskaberne. Vasicek-estimatet bruger peers som prior.}
+\end{table}
+
+Egenkapitalbetaen ved en given kapitalstruktur findes ved at løse \eqref{eq:aktivbeta} for $\beta_E$. Ved målkapitalstrukturen i afsnit~\ref{sec:vaegte} er den \betaEMaal, og ved den faktiske struktur er den \betaEFaktisk.
+
+\subsection{Gældsomkostning}
+
+Ørsted har seks seniorobligationer i EUR med kurser fra Börse Frankfurt. Tabel~\ref{tab:obligationer} viser deres effektive renter pr.\ 30.\ september 2026. De går fra 3,82 pct.\ for obligationen med forfald i 2028 til 4,72 pct.\ for obligationen med forfald i 2035. Z-spændet over AAA-kurven stiger med \zSeniorHaeldning{} basispoint pr.\ år til forfald. Forlænget lineært til 10 år giver det et spænd på \zSeniorTi{} basispoint og en gældsomkostning på $k_D = \kd$ pct.
+
+\begin{table}[ht]
+  \centering\footnotesize
+  \setlength{\tabcolsep}{4pt}
+  \caption{Ørsteds EUR-obligationer pr.\ 30.\ september 2026}
+  \label{tab:obligationer}
+  \input{opgave/tabeller/obligationer}
+  \tabelnote{Lukkekurs fra Börse Frankfurt i procent af pålydende. Renter i pct.\ med årlig forrentning og spænd i basispoint. Z-spændet er målt over ECB's AAA-nulkuponkurve og I-spændet over EUR-swaprenten med samme løbetid. For hybriderne er udløb den første nulstilling, og renten uden indfrielse antager, at kuponen nulstilles til den nuværende 5-årige swaprente på 3,59 pct.\ plus margin og step-ups, og at hybriden løber evigt.}
+\end{table}
+
+Tabel~\ref{tab:kapitalomkostninger} sammenligner med andre mål. Den længste obligation giver \kdLaengste{} pct., og Damodarans ratingspænd for Baa2/BBB giver \kdSyntetisk{} pct. Ørsted var ved cut-off ratet Baa2 med negativt outlook af Moody's og BBB med stabilt outlook af Fitch. Markedsrenten ligger altså lidt over, hvad ratingen alene tilsiger, hvilket passer med det negative outlook.
+
+\begin{table}[ht]
+  \centering\small
+  \caption{Risikofri rente, gældsomkostning og hybridomkostning}
+  \label{tab:kapitalomkostninger}
+  \input{opgave/tabeller/kapitalomkostninger}
+  \tabelnote{Alle satser i EUR med årlig forrentning pr.\ 30.\ september 2026. Ratingspændene er Damodarans for store ikke-finansielle selskaber lagt til den risikofri rente. De forventede afkast er beregnet med CAPM og markedsrisikopræmien på \mrp{} pct. Hybridernes Z-spænd er nominelt vægtede gennemsnit. Til nulstilling indgår kun hybrider med mindst to år til nulstilling.}
+\end{table}
+
+Renten på en obligation er det lovede afkast og ikke det forventede, fordi investorerne kan miste penge ved konkurs. Med gældsbetaen på \betaD{} giver CAPM et forventet afkast på \kdCapm{} pct. Forskellen på ca.\ 60 basispoint er det forventede tab ved misligholdelse plus præmier for likviditet og for den del af kreditrisikoen, der ikke er systematisk. Vi bruger alligevel den lovede rente i WACC som \citet{koller2020} anbefaler for investment grade-selskaber. Det er også den rente, Ørsted faktisk skal betale for ny gæld. Valget gør WACC ca.\ 0,1 procentpoint højere end med det forventede afkast.
+
+Figur~\ref{fig:kreditspaend} viser, at seniorspændet i dag er lavere end i 2022 til 2024, selv om Ørsted er blevet nedjusteret. Spændet toppede omkring 150 basispoint i slutningen af 2022 og 2023 og var ca.\ 90 basispoint ved cut-off. Obligationsmarkedet har altså belønnet rekapitaliseringen, mens aktiemarkedet stadig prissætter betydelig selskabsspecifik risiko.
+
+\begin{figure}[ht]
+  \centering
+  \includegraphics[width=\linewidth]{opgave/figurer/kreditspaend.pdf}
+  \caption{Ugentligt Z-spænd over ECB's AAA-kurve for Ørsteds EUR-seniorobligationer og hybrider. Hybridernes spænd er beregnet til første nulstilling. Gennemsnittet for seniorobligationerne skifter sammensætning, når nye obligationer udstedes.}
+  \label{fig:kreditspaend}
+\end{figure}
+
+\subsection{Hybridkapitalens omkostning}
+\label{sec:hybridomkostning}
+
+En hybrid har to oplagte renter. Renten til første nulstilling antager, at Ørsted indfrier på den første dag, hvor kuponen ellers nulstilles. Renten uden indfrielse antager, at hybriden løber evigt med en kupon på swaprenten plus margin og step-ups. For de tre hybrider med mindst to år til nulstilling er det nominelt vægtede Z-spænd \zHybrid{} basispoint til nulstilling og \zHybridEvig{} basispoint uden indfrielse. Det giver $k_H = \kh$ pct.\ og \khEvig{} pct.
+
+Vi bruger renten til nulstilling. Ørsted har som politik at erstatte hybrider, der indfries, så hybridkapitalen er en varig del af kapitalstrukturen, som rulles over ved hver call. Prisen på den er derfor spændet på en ny hybrid med fem til seks år til første call. De hybrider, der kommer nærmest, er 2024-hybriden og 2021-hybriden i EUR med tre og fire år til nulstilling. Til sammenligning giver Damodarans ratingspænd for Ba1/BB+ \khSyntetisk{} pct., og CAPM med $\beta_H = \betaH$ giver et forventet afkast på \khCapm{} pct. Forskellen mellem lovet og forventet afkast er større end for seniorgælden, fordi hybridinvestorerne også bærer risikoen for udskudte kuponer og for, at hybriden ikke indfries.
+
+Bureauernes opdeling i halvt gæld og halvt egenkapital ville give en omkostning på \khHalvt{} pct.\ som gennemsnittet af $k_D$ og $k_E$ ved målstrukturen. Markedet prissætter altså hybriderne betydeligt tættere på gæld end på egenkapital. Det stemmer med hybridbetaen og er en pointe til hybridbeslutningen. For Ørsted er hybridkapital billigere end egenkapital, selv om den tæller halvt som egenkapital hos Moody's og Fitch.
+
+2019-hybriden, som opgaven handler om, skiller sig ud. Kursen på 96,98 giver en rente på 4,41 pct., hvis den indfries i december 2027, og 5,87 pct., hvis den løber videre med en nulstillet kupon på 5,54 pct. Markedet regner altså ikke med en sikker indfrielse. Det analyseres i afsnit 7.
+
+\subsection{Vægte og målkapitalstruktur}
+\label{sec:vaegte}
+
+Markedsværdien af egenkapitalen var \Emarked{} mia.\ kr.\ ved cut-off, beregnet som 1.321,1 mio.\ aktier til \aktiekurs{} kr. Markedsværdien af hybriderne var \Hmarked{} mia.\ kr.\ ud fra kurserne i Frankfurt, og den nettorentebærende gæld var \nibd{} mia.\ kr.\ pr.\ 30.\ juni 2026. Det giver en faktisk gældsandel på kun \wDFaktisk{} pct.\ og en hybridandel på \wHFaktisk{} pct.
+
+Den lave gæld er midlertidig. Provenuet fra emissionen og frasalget af Hornsea~3 er øremærket til investeringer i 2026 og 2027. Vi definerer derfor en målkapitalstruktur ud fra Ørsteds egen politik om, at FFO i forhold til justeret nettogæld skal være over \ffoGraense{} pct. FFO for 2027 estimeres som konsensus for EBITDA på \ebitdaNegen{} mia.\ kr.\ ganget med forholdet mellem FFO og EBITDA de seneste 12 måneder, som var \ffoLtm{} mod \ebitdaLtm{} mia.\ kr. Det giver en FFO på \ffoNegen{} mia.\ kr.\ og plads til en justeret nettogæld på \adjNibdMaal{} mia.\ kr. Når den halve hybridkapital og Ørsteds øvrige justeringer trækkes fra, svarer det til en nettorentebærende gæld på \nibdMaal{} mia.\ kr.\ og en gældsandel på \wDMaal{} pct. Peers havde i gennemsnit en gældsandel på \wDPeers{} pct.\ over de seneste fem år, så målet ligger tæt på branchen. Udviklingen efter cut-off peger i samme retning. Nettogælden steg til 37,7 mia.\ kr.\ i tredje kvartal 2026.
+
+Minoritetsinteresser på 8,3 mia.\ kr.\ og tax equity på 4,2 mia.\ kr.\ indgår ikke. De udgør tilsammen ca.\ 5 pct.\ af kapitalen og ville kun flytte WACC marginalt.
+
+\subsection{WACC}
+\label{sec:wacc}
+
+Tabel~\ref{tab:wacc} samler resultatet. Ved målkapitalstrukturen er egenkapitalbetaen \betaEMaal, egenkapitalomkostningen \kEMaal{} pct.\ og WACC \waccMaal{} pct.\ efter skat. Ved den faktiske struktur er WACC \waccFaktisk{} pct., og ved peers' struktur \waccPeers{} pct.
+
+\begin{table}[ht]
+  \centering\small
+  \caption{Ørsteds WACC ved forskellige kapitalstrukturer, pct.}
+  \label{tab:wacc}
+  \input{opgave/tabeller/wacc}
+  \tabelnote{$\beta_A = \betaA$, risikofri rente \rf{} pct., markedsrisikopræmie \mrp{} pct., $k_D = \kd$ pct., $k_H = \kh$ pct.\ og skat \skat{} pct. $\beta_E$ er gearret op med \eqref{eq:aktivbeta}. WACC i USD er omregnet med forskellen mellem den 10-årige amerikanske statsrente på \rfUsd{} pct.\ og den risikofri rente i EUR.}
+\end{table}
+
+At WACC næsten ikke ændrer sig med kapitalstrukturen, er ikke tilfældigt. Når betaen gearres konsistent op, stiger egenkapitalomkostningen med gearingen, og kun skatteskjoldet sænker WACC, som hos \citet{modigliani1963}. Svaret på spørgsmålet om faktisk eller målsat gearing er derfor, at valget betyder mindre end konsistensen. Fejlen opstår, hvis en regressionsbeta estimeret ved én gearing kombineres med vægte fra en anden. Ørsteds egen beta over de seneste fem år afspejler en gennemsnitlig gældsandel på 18 pct., og den kan ikke bruges uændret med hverken den faktiske gældsandel på \wDFaktisk{} pct.\ eller målet på \wDMaal{} pct.
+
+Usikkerheden ligger i aktivbetaen og markedsrisikopræmien. Tabel~\ref{tab:wacc_foelsomhed} viser, at en aktivbeta 0,1 lavere eller højere giver \waccBetaLav{} og \waccBetaHoej{} pct. Det svarer til ca.\ en standardfejl på aktivbetaen. Flyttes markedsrisikopræmien samtidig et halvt procentpoint i samme retning, bliver spændet \waccLav{} til \waccHoej{} pct. Vi anbefaler \waccMaal{} pct.\ som centralt estimat og \waccBetaLav{} til \waccBetaHoej{} pct.\ som spænd.
+
+\begin{table}[ht]
+  \centering\small
+  \caption{Følsomhed af WACC ved målkapitalstrukturen, pct.}
+  \label{tab:wacc_foelsomhed}
+  \input{opgave/tabeller/wacc_foelsomhed}
+  \tabelnote{Rækker er aktivbetaen og kolonner markedsrisikopræmien i pct. Øvrige input som i tabel~\ref{tab:wacc}.}
+\end{table}
+
+\subsubsection*{Sammenligning med Ørsteds egne diskonteringsrenter}
+
+Ørsted oplyser kun diskonteringsrenter for de amerikanske aktiver. I nedskrivningstestene pr.\ 30.\ juni 2026 brugte Ørsted 6,00 til 7,00 pct.\ efter skat mod 5,50 til 6,75 pct.\ ved udgangen af 2025 \citep{orsted2026h1}. Renterne er i USD. Omregnet med renteforskellen svarer vores WACC til \waccUsdMaal{} pct.\ i USD, altså 1,4 til 2,4 procentpoint over Ørsteds spænd.
+
+Forskellen har tre mulige forklaringer. For det første er Ørsteds renter fastsat pr.\ pengestrømsfrembringende enhed, og et driftsklart projekt med en langsigtet elkøbsaftale er mindre risikabelt end koncernen med udviklingsprojekter og byggerisiko. For det andet bygger omregningen til USD på, at renteforskellen afspejler inflationsforskellen. For det tredje kan Ørsted bruge en lavere markedsrisikopræmie eller beta end os. Uanset forklaringen ligger Ørsteds renter i den lave ende i forhold til selskabets samlede kapitalomkostning. Det betyder, at nedskrivningerne i USA kan være undervurderet, og det diskuteres i afsnit 8.
+
+\subsection{Den implicitte kapitalomkostning i aktiekursen}
+\label{sec:icc}
+
+Som kontrol beregner vi den egenkapitalomkostning, der får en residualindkomstmodel til at ramme aktiekursen \citep{gebhardt2001}. Resultatet til aktionærerne er konsensus for resultat efter skat fra 26.\ oktober 2026 \citep{orsted2026konsensus} minus hybridkuponer på \hybridLtm{} mia.\ kr.\ og minoritetsinteresser på \minoritetLtm{} mia.\ kr.\ som de seneste 12 måneder. Det giver en egenkapitalforrentning på \roeSeksogtyve, \roeSyvogtyve{} og \roeOtteogtyve{} pct.\ i 2026, 2027 og 2028. Derefter falder eller stiger den lineært til \langsigtetRoe{} pct.\ i år \horisont{}, og \udlodning{} pct.\ af resultatet udbetales. Den bogførte egenkapital var \bNul{} mia.\ kr.\ ved udgangen af 2025, og kurs i forhold til indre værdi er \prisTilBog.
+
+Den implicitte egenkapitalomkostning er \icc{} pct. Det er \iccMerpraemie{} basispoint over CAPM-estimatet på \kEcapmFaktisk{} pct.\ ved den faktiske kapitalstruktur, som er den struktur, aktiekursen afspejler. Med den implicitte egenkapitalomkostning bliver WACC \implicitWacc{} pct.\ mod \waccCapmFaktisk{} pct.\ med CAPM.
+
+\begin{table}[ht]
+  \centering\small
+  \caption{Implicit egenkapitalomkostning, pct.}
+  \label{tab:icc}
+  \input{opgave/tabeller/icc}
+  \tabelnote{Residualindkomstmodel efter \citet{gebhardt2001} med konsensus for 2026 til 2028 og lineær overgang til den langsigtede egenkapitalforrentning i år \horisont. Rækker er den langsigtede egenkapitalforrentning og kolonner udlodningsandelen. Kurs 30.\ september 2026.}
+\end{table}
+
+Tabel~\ref{tab:icc} viser, at resultatet afhænger meget af den langsigtede egenkapitalforrentning. Med 8 pct.\ er den implicitte omkostning \iccLav{} pct., og med 12 pct.\ er den \iccHoej{} pct. Hvis forrentningen falder til kapitalomkostningen, så Ørsted ikke skaber værdi efter år \horisont, giver kursen kun en omkostning på \iccFadeR{} pct. Det er urealistisk lavt og viser, at markedet forventer, at Ørsted kan tjene mere end kapitalomkostningen på sine projekter. Det passer med Ørsteds mål om et spænd på 150 til 300 basispoint over WACC på nye investeringer.
+
+Den implicitte omkostning er altså lidt højere end CAPM-estimatet, men forskellen er mindre end usikkerheden på begge mål. Den kan tolkes som en præmie for politisk usikkerhed i USA, som \citet{pastor2013} viser kan være prissat, selv om den kun delvist slår igennem i betaen. Den kan også skyldes, at analytikernes forventninger er for optimistiske, eller at konsensus er indsamlet knap fire uger efter cut-off. Vi konkluderer, at markedskursen ikke afviser vores WACC, men at den peger mod den øvre del af spændet.
+
+\subsection{Delkonklusion}
+
+Ørsteds WACC er ca.\ \waccMaal{} pct.\ efter skat i EUR med et spænd på \waccBetaLav{} til \waccBetaHoej{} pct. Den bygger på en aktivbeta på \betaA, der kombinerer peers med Ørsteds egen beta, en markedsrisikopræmie på \mrp{} pct., en gældsomkostning på \kd{} pct.\ og en hybridomkostning på \kh{} pct. Ørsteds risiko er steget markant siden 2023, men stigningen er overvejende selskabsspecifik, og der er ikke belæg for et varigt brud i betaen efter rekapitaliseringen. Kapitalstrukturen betyder lidt for WACC, så længe betaen gearres konsistent op. Ørsteds egne diskonteringsrenter for USA ligger under vores estimat omregnet til USD, mens den implicitte kapitalomkostning i aktiekursen ligger lidt over. Hybridkapitalen er prissat tæt på gæld og er billigere end egenkapital efter skat, hvilket er udgangspunktet for analysen af hybridbeslutningen.

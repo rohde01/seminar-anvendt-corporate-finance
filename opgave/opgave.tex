@@ -1,0 +1,58 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[utf8]{inputenc}
+  \usepackage[T1]{fontenc}
+  \usepackage{lmodern}
+\fi
+\usepackage[danish]{babel}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{microtype}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{graphicx}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage{enumitem}
+\usepackage[round]{natbib}
+\usepackage[hidelinks]{hyperref}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.6em}
+\setlist{itemsep=0.2em, topsep=0.3em}
+
+\newcommand{\tabelnote}[1]{\par\smallskip\begin{minipage}{\linewidth}\footnotesize #1\end{minipage}}
+
+% Nøgletal genereret af scripts i analyse/. Kør dem igen, hvis data ændres.
+\input{opgave/tabeller/tal_beta}
+\input{opgave/tabeller/tal_wacc}
+\input{opgave/tabeller/tal_icc}
+
+\title{\textbf{Indfri, refinansiér eller lad den løbe?}\\[0.4em]
+  \large Ørsteds kapitalomkostning efter rekapitalisering og beslutning om hybridkapitalen i 2027\\[0.8em]
+  \normalsize Seminar: Anvendt Corporate Finance}
+\author{Carl-Emil Rohde og Mathilde Gudbjørn Sanbeck\\[0.2em]
+  \small Vejleder: Mikkel Godt Gregersen}
+\date{Udkast, \today}
+
+\begin{document}
+
+\maketitle
+
+% Afsnit 1 til 4 skrives i uge 46 og 47 og indsættes her. Indtil da starter nummereringen ved afsnit 5.
+% \input{opgave/afsnit/introduktion}
+% \input{opgave/afsnit/casen}
+% \input{opgave/afsnit/teori}
+% \input{opgave/afsnit/metode_og_data}
+\setcounter{section}{4}
+\input{opgave/afsnit/kapitalomkostning}
+% \input{opgave/afsnit/kapitalstruktur_og_rating}
+% \input{opgave/afsnit/hybridbeslutningen}
+% \input{opgave/afsnit/markedsvaerdi_og_diskussion}
+% \input{opgave/afsnit/konklusion}
+
+\bibliographystyle{agsm}
+\bibliography{opgave/litteratur}
+
+\end{document}
