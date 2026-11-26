@@ -4,7 +4,7 @@ Kilder:
 - ECB: AAA-statsrentekurven (Svensson, nulkuponrenter, kontinuerlig forrentning) og €STR.
 - Bundesbank: tyske nulkuponrenter (Svensson) som kontrol af AAA-kurven.
 
-EUR-swaprenter findes ikke som frie data og skal hentes fra Bloomberg (se data/bloomberg.md).
+EUR-swaprenter findes ikke som frie data, der kan hentes med script. Se data/raa/swap.
 
 Kør: uv run analyse/hent_renter.py
 """
