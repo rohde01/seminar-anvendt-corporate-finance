@@ -26,13 +26,16 @@ uv run analyse/byg_afkast.py
 | Peers og indeks | Yahoo, MSCI, Nasdaq Nordic | Hentet |
 | Rentekurver | ECB, Bundesbank | Hentet. Nationalbanken har ingen relevante serier |
 | Regnskaber, prospekter og obligationsvilkår | Ørsteds investorside | Hentet og vilkår verificeret |
-| Ratingmeddelelser | Moody's, Fitch | Mangler. Indgår i Bloomberg-listen |
-| Markedsrisikopræmie og faktorer | Damodaran, Kenneth French | Hentet. Fernandez' survey skal læses manuelt på SSRN |
-| Kurser på hybrider og seniorobligationer | Bloomberg eller LSEG | Mangler adgang, se `bloomberg.md` |
-| EUR-swaprenter | Bloomberg eller LSEG | Mangler adgang, se `bloomberg.md` |
-| CDS-spænd | Bloomberg eller LSEG | Mangler adgang, se `bloomberg.md` |
-| Peers' kapitalstruktur | Yahoo, senere Bloomberg | Kun 2022 til 2025 fra Yahoo |
-| Analytikerkonsensus | Bloomberg | Mangler, se `bloomberg.md` |
+| Ratinghistorik | Ørsted, nyheder, prospekter | Hentet, 2016 til 2026 |
+| Markedsrisikopræmie og faktorer | Damodaran, Kenneth French, Fernandez | Hentet. Fernandez 2026 mangler landetal |
+| Kurser på hybrider og seniorobligationer | Börse Frankfurt | Hentet for 15 af 18 obligationer |
+| EUR-swaprenter | Raiffeisen Zertifikate | Kun maj til november 2026 |
+| CDS-spænd | | Ikke tilgængelig. Obligationsspænd bruges i stedet |
+| Peers' kapitalstruktur | Årsrapporter | Hentet, 2016 til 2025 |
+| Analytikerkonsensus | Ørsteds egen konsensus | Hentet pr. 26. oktober 2026 |
+| Nyudstedte hybrider og udeladte calls | Final terms, pressemeddelelser, nyheder | Hentet |
+
+Data uden script er indsamlet manuelt fra webkilder i november 2026. Kilden står ved hver række eller i mappens README.
 
 ## Filer
 
@@ -60,13 +63,45 @@ Nasdaqs API har kun data fra 28. november 2016. Ørsted fra børsnoteringen 9. j
 
 Damodarans implicitte ERP pr. år og pr. måned, landerisikopræmier, ratingspænd og europæiske branchebetaer samt French' europæiske faktorer, dagligt og månedligt i USD.
 
+`fernandez.csv` har markedsrisikopræmien fra Fernandez' survey 2025 for Danmark, Tyskland, Spanien, Portugal og Storbritannien. For Danmark er gennemsnittet 5,1 pct. og medianen 5,4 pct. ud fra 17 svar. Udgaven fra 2026 ligger på SSRN, men landetallene kunne ikke hentes og skal aflæses manuelt.
+
 ### `raa/peers`
 
-`yahoo_balancer.csv` med gæld, likvider, egenkapital og aktieantal for Ørsted og peers. Yahoos nettogæld følger ikke selskabernes definition. For Ørsted er den 45,4 mia. kr. ultimo 2025 mod 19,0 mia. kr. rapporteret. Brug kun tallene som udgangspunkt.
+`kapitalstruktur_aarsrapporter.csv` har nettogæld efter selskabets egen definition, hybridkapital, aktieantal og en kontrolberegnet markedsværdi for RWE, EDPR, Iberdrola og SSE i regnskabsårene 2016 til 2025. Kolonnen `note` beskriver definitionen og kilden med sidetal for hvert år. Definitionerne er meget forskellige. RWE regner pensioner og atomhensættelser med, EDPR kun finansiel gæld, og Iberdrola har store hybrider bogført som egenkapital. Det skal håndteres ensartet, når gearingen fjernes fra betaerne.
+
+`yahoo_balancer.csv` er Yahoos balancetal for 2022 til 2025. De følger ikke selskabernes definitioner og bruges kun som kontrol.
+
+Yahoo registrerer EDPR's scrip-udbytter i 2023 og 2024 som splits. Det påvirker kun kolonnen `luk`, ikke den udbyttejusterede kurs, som afkastene bygger på.
+
+### `raa/obligationskurser`
+
+Daglige kurser i procent af pålydende fra Börse Frankfurt (live.deutsche-boerse.com) for 15 af Ørsteds obligationer, én fil pr. ISIN, fra udstedelse eller januar 2016 til 25. november 2026. Kurserne er aflæst fra sidens kurshistorik. Den blå EUR-obligation XS2635408599 og GBP-obligationerne XS1997070781 og XS1997070864 handles ikke i Frankfurt. Kurserne er overvejende market maker-kurser med næsten ingen registreret omsætning, så de er indikative.
+
+### `raa/swap`
+
+`swaprenter_raiffeisen.csv` har EUR-swaprenter mod 6M EURIBOR for 1, 2, 3, 4, 5, 7, 10 og 25 år fra 30. maj til 26. november 2026. 2- og 10-årsrenterne er ICE Swap Rate-fixings, de øvrige er Raiffeisens swapsatser fra FactSet. Data er aflæst fra graferne på raiffeisenzertifikate.at. Tidsstemplerne er kl. 12 UTC og omfatter også weekender med uændret værdi. Pr. 30. september 2026 er den 5-årige swap 3,591 pct.
+
+### `raa/rating`
+
+`ratinghistorik.csv` har Ørsteds ratings hos Moody's, S&P og Fitch fra 2016 til 2026 for udsteder, senior og hybrid, med kilde for hver række. Rækker med handlingen "status" er aflæsninger fra rapporter og ikke ratinghandlinger. Flere rækker er kun belagt via nyhedsuddrag, hvilket står i `note`. `egenkapitalandel.md` beskriver bureauernes egenkapitalandel for hybriderne.
+
+### `raa/konsensus`
+
+Ørsteds egen indsamlede analytikerkonsensus fra 13 mæglere, opdateret 26. oktober 2026. Se mappens README.
+
+### `raa/hybridmarked`
+
+| Fil | Indhold |
+| --- | --- |
+| `nyudstedelser.csv` | 53 EUR-hybrider fra europæiske forsynings- og energiselskaber 2024 til september 2026 med margin over mid-swap for 51 af dem |
+| `udeladte_calls.csv` | 19 udeladte første calls på AT1 og corporate hybrider, herunder Santander 2019 og Aroundtown 2023, med markedsreaktion hvor den er dokumenteret |
+| `litteratur.md` | Kilder om omdømmeomkostningen ved udeladte calls, herunder Ørsteds egen udtalelse i emissionsprospektet om forventningen til call i 2027 |
+
+Udstederrating og ISIN mangler i en del rækker. Se kolonnen `note`.
 
 ### `raa/dokumenter`
 
-Årsrapporter 2016 til 2025, delårsrapporter for 9M 2025, Q1, H1 og Q3 2026, nøgletalsark i Excel, prospekter og term sheets for alle fem hybrider og final terms for EUR-seniorobligationerne. Final terms for de to EUR-obligationer med forfald i 2028 og for dem med forfald i 2029 og 2033 er scannede PDF'er uden tekst. Deres kupon og forfald er taget fra Ørsteds obligationsside.
+Årsrapporter 2016 til 2025, emissionsprospektet fra september 2025, delårsrapporter for 9M 2025, Q1, H1 og Q3 2026, nøgletalsark i Excel, prospekter og term sheets for alle fem hybrider og final terms for EUR-seniorobligationerne. Final terms for de to EUR-obligationer med forfald i 2028 og for dem med forfald i 2029 og 2033 er scannede PDF'er uden tekst. Deres kupon og forfald er taget fra Ørsteds obligationsside.
 
 ### `obligationer.csv`
 
@@ -84,13 +119,15 @@ Risikofri rente er ECB's 3-måneders AAA-spotrente ved periodens start.
 
 ## Forbehold og valg
 
-**Emissionsfaktoren.** Nasdaq og Yahoo korrigerer Ørsteds kurser før 8. september 2025 med faktoren 1,7992. Den teoretiske faktor ud fra 15 nye aktier for hver 7 til 66,60 kr. og lukkekursen 204,50 kr. den 5. september 2025 er 1,8511, svarende til en TERP på 110,48 kr. Ørsted selv nævner "ca. 1,8" i nøgletalsarket. Med den teoretiske faktor er afkastet på ex-dagen +1,98 pct. Med Nasdaqs faktor er det -0,88 pct. Kolonnen `orsted` bruger den teoretiske faktor, og `orsted_nasdaqfaktor` bruger Nasdaqs, så valget kan testes som robusthed.
+**Emissionsfaktoren.** Første handelsdag uden tegningsret var 17. september 2025 ifølge emissionsprospektet. Yahoos rå kurser springer fejlagtigt allerede 8. september 2025 og giver dér et afkast på -44,9 pct. Nasdaq korrigerer kurserne før ex-dagen med faktoren 1,79922. Den svarer præcis til kursen med tegningsret delt med TERP ved 15 nye aktier for hver 7 til 66,60 kr., når lukkekursen 16. september 2025 er 191,10 kr. Det gælder kun for netop den kurs, så faktoren er konsistent med prospektet. `byg_afkast.py` udskriver kontrollen. Ørsted nævner selv "ca. 1,8" i nøgletalsarket.
 
-**Udbytter.** Ørsted har udbetalt 6,00, 9,00, 9,75, 10,50, 11,50, 12,50 og 13,50 kr. pr. aktie i 2017 til 2023 og intet siden. Ex-datoerne er Yahoos og er ikke afstemt med selskabsmeddelelserne. Ex-datoen 11. april 2022 bør tjekkes.
+**Udbytter.** Ørsted har udbetalt 6,00, 9,00, 9,75, 10,50, 11,50, 12,50 og 13,50 kr. pr. aktie i 2017 til 2023 og intet siden. Ex-datoerne er Yahoos. Ex-datoen 11. april 2022 passer med, at generalforsamlingen i 2022 blev holdt i april ifølge årsrapporten. Datoerne er ikke afstemt dag for dag. En fejl på en enkelt handelsdag kan højst flytte et udbytte til nabougen.
 
 **Peers.** Yahoos udbyttejusterede kurser har ingen tegn på fejl fra scrip-udbytter hos Iberdrola og EDPR. De største daglige bevægelser kan alle forklares af kendte begivenheder.
 
-**EUR-swaprenter.** Der findes ingen fri kilde, der må hentes og gemmes. BlueGammas vilkår forbyder automatisk hentning og lagring, og Investing.com kræver login. AAA-kurven er ikke en erstatning, fordi nulstillingen sker mod mid-swap.
+**EUR-swaprenter.** Kun seks måneders historik er tilgængelig, fra 30. maj til 26. november 2026. Raiffeisen kræver bekræftelse af en juridisk disclaimer med bopælsland for at vise længere perioder, og den er ikke bekræftet. FRED fjernede ICE-swaprenterne i januar 2022. Investing.com viser uden login kun den seneste måned. BlueGammas vilkår forbyder automatisk hentning og lagring. Historiske spænd for hybriderne før maj 2026 må derfor regnes mod AAA- eller Bund-kurven.
+
+**CDS.** Ørsteds CDS findes ikke i frie kilder. Obligationsspænd beregnet ud fra `raa/obligationskurser` og swap- eller AAA-kurven er erstatningen.
 
 ## Nøgletal pr. cut-off
 
@@ -112,5 +149,8 @@ Risikofri rente er ECB's 3-måneders AAA-spotrente ved periodens start.
 | Damodarans implicitte ERP 1. oktober 2026 | 3,70 pct. | Damodaran |
 | Damodarans ERP for Danmark, januar 2026 | 4,23 pct. uden landerisikopræmie | Damodaran |
 | Dansk selskabsskat | 22 pct. | Damodaran |
+| 5-årig EUR-swap | 3,591 pct. | Raiffeisen |
+| Kurs på hybriden XS2010036874 | 96,975 | Börse Frankfurt |
+| Fernandez' markedsrisikopræmie for Danmark, 2025 | 5,1 pct. i gennemsnit, 5,4 pct. i median | Fernandez m.fl. |
 
 Q3-rapporten den 5. november 2026 ligger efter cut-off. Den viser nettogæld på 37.742 mio. kr. og FFO / justeret nettogæld på 37,3 pct. pr. 30. september 2026. Den skal kommenteres i diskussionen.
