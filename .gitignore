@@ -30,3 +30,7 @@ CLAUDE.md
 
 # Tidligere studerendes opgaver, må ikke offentliggøres
 docs/gamle-opgaver/
+
+# Store PDF-dokumenter, hentes med analyse/hent_dokumenter.py
+data/raa/dokumenter/*.pdf
+data/raa/dokumenter/tekst/
