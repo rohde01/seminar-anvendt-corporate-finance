@@ -1,0 +1,203 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[utf8]{inputenc}
+  \usepackage[T1]{fontenc}
+  \usepackage{lmodern}
+\fi
+\usepackage[danish]{babel}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{microtype}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{enumitem}
+\usepackage[round]{natbib}
+\usepackage[hidelinks]{hyperref}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.5em}
+\setlist{nosep}
+
+% Nøgletal genereret af scripts i analyse/, så outlinet følger beregningerne.
+\input{opgave/tabeller/tal_wacc}
+\input{opgave/tabeller/tal_icc}
+
+% Ét afsnit i opgaven: titel, sider, indhold og fremgangsmåde.
+\newcommand{\afsnit}[4]{%
+  \par\medskip\textbf{#1}\hfill{\small #2 sider}\par\smallskip
+  \begin{itemize}#3\end{itemize}
+  \textit{Sådan gør vi:}
+  \begin{itemize}[label=--]#4\end{itemize}}
+
+\title{\textbf{Indfri, refinansiér eller lad den løbe?}\\[0.4em]
+  \large Ørsteds kapitalomkostning efter rekapitalisering og beslutning om hybridkapitalen i 2027\\[0.8em]
+  \normalsize Seminar: Anvendt Corporate Finance}
+\author{Carl-Emil Rohde og Mathilde Gudbjørn Sanbeck\\[0.2em]
+  \small Vejleder: Mikkel Godt Gregersen}
+\date{30. november 2026}
+
+\begin{document}
+
+\maketitle
+
+Da vi ikke er nået langt med opgaven, fordi vi stadig er i gang med beregninger og derfor ikke er gået i gang med det store skrivearbejde, så har vi her lavet en outline for opgaven. Den viser, hvad opgaven skal indeholde, hvordan vi besvarer hvert spørgsmål, og hvor langt vi er med data og analyse. Til sidst står de tre spørgsmål, vi gerne vil have feedback på.
+
+\section*{Problemformulering}
+
+\begin{quote}
+\textit{Hvad er Ørsteds kapitalomkostning efter rekapitaliseringen i 2025, og bør Ørsted indfri, refinansiere eller lade hybridobligationen på 600 mio.\ EUR løbe videre ved nulstillingen i december 2027?}
+\end{quote}
+
+\begin{enumerate}
+  \item Hvad er Ørsteds WACC, og hvordan forholder den sig til Ørsteds egne diskonteringsrenter og til markedskursen?
+  \item Er Ørsted overkapitaliseret, og hvilken rolle bør hybridkapital spille med staten som majoritetsejer og kun to ratingbureauer?
+  \item Hvad koster det at indfri med en ny hybrid, at indfri med likviditet eller seniorgæld og at lade obligationen løbe videre?
+\end{enumerate}
+
+Opgaven er skrevet til Ørsteds CFO og Group Treasury. Hybriden kan indfries fra september til december 2027. Indfries den ikke, nulstilles kuponen til den femårige EUR-swaprente plus 195,2 basispoint.
+
+\section*{Opgavens struktur}
+
+\afsnit{1. Introduktion, problemformulering og afgrænsning}{1,5}{
+  \item Ørsteds krise, emissionen og hvorfor hybriden i 2027 er en reel beslutning
+  \item Ingen fuld DCF. Data til og med 30. september 2026
+}{
+  \item Udkastet nedenfor færdiggøres, når resultaterne fra afsnit 6 og 7 ligger fast
+}
+
+\begin{quote}\small
+\textbf{Udkast til introduktion.} I efteråret 2025 hentede Ørsted 60 mia.\ kr.\ hos aktionærerne. Kort forinden havde selskabet opgivet frasalget af Sunrise Wind, S\&P havde nedjusteret ratingen til BBB$-$, og byggeriet af Revolution Wind var standset. Sammen med salget af halvdelen af Hornsea~3 har emissionen givet Ørsted en helt anden balance, men aktien ligger stadig omkring 83 pct.\ under toppen i 2021. Markedet prissætter altså Ørsted som et langt mere risikabelt selskab end før.
+
+Det rejser to spørgsmål. Det første er, hvad Ørsteds kapitalomkostning er nu, hvor både risikoen og kapitalstrukturen har ændret sig. Det andet er, hvad Ørsted skal gøre med sin ældste hybridobligation på 600 mio.\ EUR. Den kan indfries i efteråret 2027, og ellers nulstilles kuponen til den femårige swaprente plus 195,2 basispoint. Kutymen er at indfri, men efter at Ørsted har opsagt samarbejdet med S\&P, mister hybriden ikke længere sin egenkapitalandel ved nulstillingen. Beslutningen er derfor et reelt valg mellem pris og omdømme.
+
+Vi estimerer Ørsteds WACC til \waccMaal{} pct.\ efter skat med et spænd på \waccBetaLav{} til \waccBetaHoej{} pct. Derefter vurderer vi, om Ørsted er overkapitaliseret, og sammenligner de tre muligheder for hybriden. Opgaven er skrevet til Ørsteds CFO og Group Treasury og ender i en konkret anbefaling for 2027.
+\end{quote}
+
+\afsnit{2. Casen: Ørsted fra 2021 til 2026}{2,0}{
+  \item Kursfald, opgivne amerikanske projekter og fortegningsemissionen på 60 mia.\ kr.\ i 2025
+  \item Ratingnedgradering, frasalg af halvdelen af Hornsea~3 og opsigelsen af S\&P i 2026
+  \item Ørsteds fem hybrider og den som kan indfries i 2027
+}{
+  \item Årsrapporter, emissionsprospektet, delårsrapporter og ratinghistorik
+}
+
+\afsnit{3. Teori og litteratur}{3,5}{
+  \item Kapitalstruktur og trade-off \citep{modigliani1963, leland1994}
+  \item Beta, politisk risiko og implicit kapitalomkostning \citep{pastor2013, gebhardt2001}
+  \item Rating og statsejerskab \citep{kisgen2006, bongaerts2012, borisova2011}
+  \item Optimal indfrielse af obligationer \citep{longstaff1994, king2000}
+}{
+  \item Kun den teori, der bruges i analysen. Hver retning kobles til et af underspørgsmålene
+}
+
+\afsnit{4. Metode og data}{2,0}{
+  \item Valg af valuta, rentekurve, estimationsvinduer og cut-off
+  \item Datakilder og forbehold, se nedenfor
+}{
+  \item Alle beregninger ligger i scripts, så tal og tabeller kan genskabes
+}
+
+\afsnit{5. Kapitalomkostning: beta, gæld, hybrid og WACC}{5,0}{
+  \item WACC på \waccMaal{} pct.\ efter skat i EUR med et spænd på \waccBetaLav{} til \waccBetaHoej{} pct.
+  \item Risikoen er steget siden 2023, men vi finder ikke et varigt brud i betaen efter emissionen
+  \item Omregnet til USD ligger vores WACC over Ørsteds egne diskonteringsrenter på 6,00 til 7,00 pct.
+}{
+  \item Ørsteds egen beta kombineret med peers (RWE, EDPR, Iberdrola, SSE) med en Vasicek-vægtning
+  \item Gælds- og hybridomkostning fra kurser på Ørsteds egne obligationer
+  \item Vægte fra en målkapitalstruktur, fordi den lave gæld efter emissionen er midlertidig
+  \item Kontrol mod den implicitte kapitalomkostning i aktiekursen
+}
+
+\afsnit{6. Kapitalstruktur og rating}{3,0}{
+  \item Ørsted er overkapitaliseret i dag, men kun midlertidigt, når investeringerne i 2026 og 2027 er betalt
+  \item Hybridkapital er den billigste måde at holde ratingen på uden en ny emission
+  \item Moody's og Fitch giver fortsat hybriden 50 pct.\ egenkapitalandel efter 2027
+}{
+  \item FFO i forhold til justeret nettogæld pr.\ kvartal og fremskrevet til 2027 mod målet på 30 pct.
+  \item Sammenligning af gearing med peers
+  \item Prisen på ratingkapacitet via hybrid, egenkapital og seniorgæld
+}
+
+\afsnit{7. Hybridbeslutningen}{3,5}{
+  \item De tre muligheder sammenlignet på finansieringsomkostning, rating og omdømme
+  \item Hybridmarkedet er strammet. Prisen på en ny hybrid ligger formentlig tæt på de 195,2 basispoint, så besparelsen ved at lade den løbe er lille
+  \item Derfor afgør omdømmeomkostningen sandsynligvis beslutningen
+}{
+  \item Nutidsværdi af de tre muligheder frem til næste nulstilling i 2032
+  \item Ny udstedelsesmargin estimeret ud fra 53 nye hybrider fra europæiske forsyningsselskaber og Ørsteds egne hybrider
+  \item Markedets forventede sandsynlighed for indfrielse udledt af hybridens kurs
+  \item Omdømmeomkostningen vurderet ud fra 19 tidligere udeladte indfrielser, fx Santander 2019 og Aroundtown 2023
+}
+
+\afsnit{8. Markedsværdi og diskussion}{1,5}{
+  \item Aktiekursen giver en implicit egenkapitalomkostning på \icc{} pct.\ mod \kEcapmFaktisk{} pct.\ med CAPM
+  \item Hvad det betyder, at Ørsteds egne diskonteringsrenter er lavere end vores
+  \item Robusthed over for Q3-rapporten efter cut-off
+}{
+  \item Diskussion af resultaterne fra afsnit 5 til 7, ingen nye beregninger
+}
+
+\afsnit{9. Konklusion og anbefaling}{0,5}{
+  \item Spænd for kapitalomkostningen, som Ørsted bør bruge
+  \item En beslutningsregel: indfri og refinansiér med en ny hybrid, hvis den kan udstedes til en margin under 195,2 basispoint plus omkostningen ved et dårligere omdømme
+}{
+  \item Svar på de tre underspørgsmål og en konkret anbefaling til Group Treasury
+}
+
+\section*{Data og status}
+
+Data er hentet til og med 30. september 2026. Alle kilder er beskrevet i et datakatalog, og hentningen kan gentages med scripts.
+
+\begin{center}
+\small
+\begin{tabularx}{\textwidth}{@{}XXl@{}}
+\toprule
+\textbf{Data} & \textbf{Kilde} & \textbf{Status} \\
+\midrule
+Aktiekurser for Ørsted, peers og indeks & Nasdaq Nordic, Yahoo, MSCI & Hentet \\
+Rentekurver & ECB, Bundesbank & Hentet \\
+Regnskaber, prospekter og obligationsvilkår & Ørsted & Hentet \\
+Ratinghistorik & Ørsted, nyheder, prospekter & Hentet \\
+Markedsrisikopræmie & Damodaran, Fernandez, French & Hentet \\
+Kurser på Ørsteds obligationer & Börse Frankfurt & 15 af 18 obligationer \\
+EUR-swaprenter & Raiffeisen & Kun maj til nov.\ 2026 \\
+Nye hybrider og udeladte indfrielser & Prospekter, nyheder & Hentet \\
+CDS-spænd & & Ikke tilgængelig \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+Tre forbehold:
+\begin{itemize}
+  \item Vi har ikke fået adgang til Bloomberg. Obligationskurserne fra Frankfurt er indikative, og obligationsspænd erstatter CDS.
+  \item Swaprenterne dækker kun et halvt år. Før maj 2026 bruger vi AAA-kurven.
+  \item Yahoos kurser er forkert korrigeret for emissionen. Vi bruger Nasdaqs korrektion, som stemmer med prospektet.
+\end{itemize}
+
+\begin{center}
+\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+\textbf{Del} & \textbf{Status} \\
+\midrule
+Beta, gæld, hybrid, WACC og implicit kapitalomkostning & Beregnet \\
+Kapitalstruktur og rating & Beregninger i gang \\
+Hybridbeslutningen & Beregninger i gang \\
+Afsnit 1 til 4, 8 og 9 & Skrives efter afsnit 6 og 7 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section*{Det vil vi gerne have feedback på}
+
+\begin{enumerate}
+  \item \textbf{Faktisk eller målsat kapitalstruktur.} Efter emissionen og frasalgene udgør gælden kun ca.\ \wDFaktisk{} pct.\ af Ørsteds kapital, men pengene er øremærket til investeringer i 2026 og 2027. Vi vægter derfor WACC med en målkapitalstruktur på \wDMaal{} pct.\ gæld, som vi udleder af Ørsteds eget mål for FFO i forhold til justeret nettogæld. Er det et overbevisende valg, eller bør den faktiske struktur være hovedscenariet?
+  \item \textbf{Omdømmeomkostningen.} Hvis Ørsted lader hybriden løbe, risikerer selskabet at skulle betale mere for fremtidige hybrider. Vi vil måle det ud fra 19 tidligere sager, hvor udstedere ikke indfriede, og beregne, hvor stor merpris der skal til, før besparelsen ved at lade hybriden løbe er spist op. Er det en rimelig måde at gøre en svært målbar omkostning konkret på, eller kender I en bedre?
+  \item \textbf{Den røde tråd.} Opgaven har to dele: kapitalomkostningen i afsnit 5 og hybridbeslutningen i afsnit 6 og 7. Bindeleddet er, at gælds- og hybridomkostningen fra afsnit 5 bruges til at prissætte de tre muligheder for hybriden. Selve beslutningen flytter dog kun ca.\ 4,5 mia.\ kr.\ mellem hybrid og gæld i en samlet kapital på ca.\ 260 mia.\ kr., så den ændrer næsten ikke WACC. Giver strukturen ovenfor indtryk af én sammenhængende opgave, og er fordelingen af sider mellem de to dele rigtig?
+\end{enumerate}
+
+\bibliographystyle{agsm}
+\bibliography{opgave/litteratur}
+
+\end{document}
