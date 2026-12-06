@@ -34,3 +34,6 @@ docs/gamle-opgaver/
 # Store PDF-dokumenter, hentes med analyse/hent_dokumenter.py
 data/raa/dokumenter/*.pdf
 data/raa/dokumenter/tekst/
+
+# Medstuderendes opgaver, må ikke offentliggøres
+written-feedback/co-student-assignments/
