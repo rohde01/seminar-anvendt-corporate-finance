@@ -1,0 +1,94 @@
+\section{Bilag}
+\label{sec:bilag}
+\setcounter{table}{0}
+\renewcommand{\thetable}{\thesection.\arabic{table}}
+
+\begin{table}[htbp]
+  \centering\footnotesize
+  \caption{Datakilder}
+  \label{tab:data}
+  \begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}Xl>{\raggedright\arraybackslash}X@{}}
+    \toprule
+    Data & Kilde & Periode & Bruges til \\
+    \midrule
+    Ørsteds aktiekurser og udbytter & \citet{nasdaq2026}, årsrapporter & 2016--2026 & Beta og brudtest \\
+    Peers' aktiekurser & Yahoo Finance & 2016--2026 & Peers' betaer \\
+    Markedsindeks & \citet{msci2026}, OMXC GI & 2016--2026 & Beta \\
+    Peers' kapitalstruktur & Årsrapporter & 2016--2025 & Aktivbetaer og peers' gearing \\
+    Rentekurver & \citet{ecb2026}, Bundesbank & 2016--2026 & Risikofri rente og Z-spænd \\
+    EUR-swaprenter & \citet{raiffeisen2026} & Maj--nov.\ 2026 & I-spænd og nulstillet kupon \\
+    Kurser på 15 obligationer & \citet{boerse2026} & 2016--2026 & $k_D$, $k_H$, $\beta_D$ og $\beta_H$ \\
+    Regnskaber, nøgletal og prospekter & Ørsted & 2016--H1 2026 & Vægte, FFO og hybridens vilkår \\
+    Ratinghistorik & Ørsted, presse & 2016--2026 & Rating og egenkapitalandel \\
+    Analytikerkonsensus & \citet{orsted2026konsensus} & 26.\ okt.\ 2026 & FFO 2027 og implicit kapitalomkostning \\
+    Markedsrisikopræmie & \citet{damodaran2026}, \citet{french2026}, \citet{fernandez2025} & 1990--2026 & Markedsrisikopræmie \\
+    \nyeHybriderAlle{} nye EUR-hybrider & Final terms, pressemeddelelser & 2024--2026 & Margin på ny hybrid \\
+    \callsAlle{} udeladte første calls & Pressemeddelelser, nyheder & 2019--2025 & Omdømmeomkostning \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\begin{table}[htbp]
+  \centering\small
+  \caption{Estimater af markedsrisikopræmien}
+  \label{tab:mrp}
+  \input{opgave/tabeller/mrp}
+  \tabelnote{Damodarans implicitte præmie for S\&P 500 er beregnet med kurser ved udgangen af september 2026. Præmien for et modent marked er hans udgangspunkt for Danmark, der har landerisikopræmie nul. French' europæiske markedsfaktor er i USD fra juli 1990 til september 2026.}
+\end{table}
+
+\begin{table}[htbp]
+  \centering\small
+  \caption{Ørsteds egenkapitalbeta}
+  \label{tab:beta_orsted}
+  \input{opgave/tabeller/beta_orsted}
+  \tabelnote{OLS af Ørsteds merafkast på markedets merafkast. Newey-West-standardfejl i parentes med 4 lags for ugentlige og 3 lags for månedlige afkast. MSCI Europe er gross return i EUR, OMXC er OMX Copenhagen GI i DKK. $R^2$ og $n$ gælder ugentlige afkast mod MSCI Europe. Perioden efter emissionen har for få måneder til en månedlig beta.}
+\end{table}
+
+\begin{table}[htbp]
+  \centering\small
+  \caption{Test for strukturelle brud i Ørsteds beta}
+  \label{tab:beta_brud}
+  \input{opgave/tabeller/beta_brud}
+  \tabelnote{For Chow-testene viser første kolonne under hvert marked F-teststørrelsen og anden kolonne p-værdien fra en Wald-test med Newey-West-kovarians. Begge tester konstant og beta under ét. For sup-F-testen viser anden kolonne den estimerede bruddato. De kritiske værdier er simuleret ud fra den asymptotiske fordeling med 15 pct.\ trimning og er \supFkritiskFem{} ved 5 pct.\ og \supFkritiskEt{} ved 1 pct. * angiver signifikans ved 5 pct.}
+\end{table}
+
+\begin{table}[htbp]
+  \centering\small
+  \caption{Betaer for Ørsteds seniorobligationer og hybrider}
+  \label{tab:obligationsbetaer}
+  \input{opgave/tabeller/obligationsbetaer}
+  \tabelnote{Ugentlige merafkast for ligevægtede porteføljer af Ørsteds EUR-obligationer mod MSCI Europe. Dimson-betaen er summen af koefficienterne på samtidigt og en uge forsinket markedsafkast. Newey-West-standardfejl i parentes. Seniorserien starter i december 2017 og hybridserien i december 2019.}
+\end{table}
+
+\begin{table}[htbp]
+  \centering\footnotesize
+  \setlength{\tabcolsep}{4pt}
+  \caption{Ørsteds EUR-obligationer pr.\ 30.\ september 2026}
+  \label{tab:obligationer}
+  \input{opgave/tabeller/obligationer}
+  \tabelnote{Lukkekurs fra Börse Frankfurt i procent af pålydende. Renter i pct.\ med årlig forrentning og spænd i basispoint. Z-spændet er målt over ECB's AAA-nulkuponkurve og I-spændet over EUR-swaprenten med samme løbetid. For hybriderne er udløb den første nulstilling, og renten uden indfrielse antager, at kuponen nulstilles til den nuværende 5-årige swaprente på 3,59 pct.\ plus margin og step-ups, og at hybriden løber evigt.}
+\end{table}
+
+\begin{table}[htbp]
+  \centering\small
+  \caption{Risikofri rente, gældsomkostning og hybridomkostning}
+  \label{tab:kapitalomkostninger}
+  \input{opgave/tabeller/kapitalomkostninger}
+  \tabelnote{Alle satser i EUR med årlig forrentning pr.\ 30.\ september 2026. Ratingspændene er Damodarans for store ikke-finansielle selskaber lagt til den risikofri rente. De forventede afkast er beregnet med CAPM og markedsrisikopræmien på \mrp{} pct. Hybridernes Z-spænd er nominelt vægtede gennemsnit. Til nulstilling indgår kun hybrider med mindst to år til nulstilling.}
+\end{table}
+
+\begin{table}[htbp]
+  \centering\small
+  \caption{Implicit egenkapitalomkostning, pct.}
+  \label{tab:icc}
+  \input{opgave/tabeller/icc}
+  \tabelnote{Residualindkomstmodel efter \citet{gebhardt2001} med konsensus for 2026 til 2028 og lineær overgang til den langsigtede egenkapitalforrentning i år \horisont. Rækker er den langsigtede egenkapitalforrentning og kolonner udlodningsandelen. Kurs 30.\ september 2026.}
+\end{table}
+
+\begin{table}[htbp]
+  \centering\small
+  \caption{Udeladte første calls fordelt på udsteder og situation}
+  \label{tab:udeladte_calls}
+  \input{opgave/tabeller/udeladte_calls}
+  \tabelnote{Presset betyder, at udstederen havde svækket kreditværdighed, manglende markedsadgang eller statsstøtte ved beslutningen. Målt reaktion er antallet af sager, hvor vi har fundet en dokumenteret kursreaktion. Santander, Deutsche Bank og Raiffeisen indgår med to sager hver og Aroundtown og Grand City med flere.}
+\end{table}

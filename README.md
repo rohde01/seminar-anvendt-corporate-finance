@@ -22,7 +22,7 @@ Scripts køres med [uv](https://docs.astral.sh/uv/), fx `uv run analyse/byg_afka
 
 ## Analyse
 
-Analysen køres med seks scripts i denne rækkefølge:
+Analysen køres med seks scripts i denne rækkefølge, og til sidst tælles anslagene:
 
 ```bash
 uv run analyse/estimer_beta.py
@@ -31,6 +31,7 @@ uv run analyse/beregn_wacc.py
 uv run analyse/implicit_kapitalomkostning.py
 uv run analyse/kapitalstruktur.py
 uv run analyse/hybridbeslutning.py
+uv run analyse/tael_anslag.py
 ```
 
 | Script | Indhold |
@@ -41,6 +42,7 @@ uv run analyse/hybridbeslutning.py
 | `implicit_kapitalomkostning.py` | Implicit egenkapitalomkostning efter Gebhardt, Lee og Swaminathan |
 | `kapitalstruktur.py` | Kreditnøgletal, fremskrivning til 2027 og prisen på ratingkapacitet |
 | `hybridbeslutning.py` | Margin på en ny hybrid, de tre muligheder for hybriden og break-even for omdømmet |
+| `tael_anslag.py` | Anslag i hovedtekst og bilag efter rammestudieordningen til forsiden. Kræver tectonic og pdftotext |
 
 Resultaterne gemmes som CSV i `analyse/resultater`. Tabeller og nøgletal skrives som LaTeX til `opgave/tabeller` og figurer til `opgave/figurer`. Teksten i opgaven bruger nøgletallene som makroer, så den følger beregningerne. Opgaven kompileres fra roden af repositoriet, fx med `tectonic -Z search-path=. opgave/opgave.tex`.
 

@@ -30,17 +30,47 @@
 \input{opgave/tabeller/tal_icc}
 \input{opgave/tabeller/tal_kapitalstruktur}
 \input{opgave/tabeller/tal_hybrid}
+\InputIfFileExists{opgave/tabeller/tal_anslag}{}{\newcommand{\anslag}{--}\newcommand{\normalsider}{--}\newcommand{\anslagBilag}{--}\newcommand{\normalsiderBilag}{--}}
 
-\title{\textbf{Indfri, refinansiér eller lad den løbe?}\\[0.4em]
-  \large Ørsteds kapitalomkostning efter rekapitalisering og beslutning om hybridkapitalen i 2027\\[0.8em]
-  \normalsize Seminar: Anvendt Corporate Finance}
-\author{Carl-Emil Rohde og Mathilde Gudbjørn Sanbeck\\[0.2em]
-  \small Vejleder: Mikkel Godt Gregersen}
-\date{Udkast, \today}
+\ifdefined\taelling
+  \makeatletter
+  \renewenvironment{figure}[1][]{\setbox0\vbox\bgroup\def\@captype{figure}}{\egroup}
+  \makeatother
+  \pagestyle{empty}
+  \hyphenpenalty=10000
+  \exhyphenpenalty=10000
+  \emergencystretch=3em
+\fi
 
 \begin{document}
 
-\maketitle
+\ifdefined\taelling\else
+\begin{titlepage}
+  \centering
+  \vspace*{3cm}
+  {\LARGE\bfseries Indfri, refinansiér eller lad den løbe?\par}
+  \vspace{0.8em}
+  {\large Ørsteds kapitalomkostning efter rekapitalisering og beslutning om hybridkapitalen i 2027\par}
+  \vspace{2.5em}
+  Seminar: Anvendt Corporate Finance\\
+  Økonomisk Institut, Københavns Universitet\par
+  \vspace{2.5em}
+  Carl-Emil Rohde og Mathilde Gudbjørn Sanbeck\\
+  Vejleder: Mikkel Godt Gregersen\par
+  \vfill
+  \begin{tabular}{lr}
+    Anslag inkl.\ mellemrum & \anslag \\
+    Normalsider à 2.400 anslag & \normalsider \\
+    Bilag, anslag & \anslagBilag \\
+    Bilag, normalsider & \normalsiderBilag \\
+  \end{tabular}\par
+  \vspace{2em}
+  20.\ december 2026
+\end{titlepage}
+
+\tableofcontents
+\clearpage
+\fi
 
 \input{opgave/afsnit/introduktion}
 \input{opgave/afsnit/teori}
@@ -51,7 +81,13 @@
 \input{opgave/afsnit/markedsvaerdi_og_diskussion}
 \input{opgave/afsnit/konklusion}
 
+\ifdefined\taelling\clearpage LITTERATURSTART\fi
 \bibliographystyle{agsm}
 \bibliography{opgave/litteratur}
+\clearpage
+\ifdefined\taelling BILAGSTART\fi
+
+\appendix
+\input{opgave/afsnit/bilag}
 
 \end{document}
