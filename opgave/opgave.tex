@@ -23,6 +23,8 @@
 \setlist{itemsep=0.2em, topsep=0.3em}
 
 \newcommand{\tabelnote}[1]{\par\smallskip\begin{minipage}{\linewidth}\footnotesize #1\end{minipage}}
+\DeclareRobustCommand{\ansvarligtoc}[2]{\par\nopagebreak{\leftskip=#1\small\itshape Ansvarlig: #2\par}}
+\newcommand{\ansvarlig}[2][2.3em]{\addtocontents{toc}{\ansvarligtoc{#1}{#2}}}
 
 % Nøgletal genereret af scripts i analyse/. Kør dem igen, hvis data ændres.
 \input{opgave/tabeller/tal_beta}
