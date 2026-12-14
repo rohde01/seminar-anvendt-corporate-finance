@@ -1,0 +1,62 @@
+\section{Kapitalstruktur og rating}
+\label{sec:kapitalstruktur}
+
+Afsnittet besvarer det andet underspørgsmål. Vi vurderer, om Ørsted er overkapitaliseret efter emissionen og frasalgene, og hvilken rolle hybridkapitalen bør spille. Målestokken er Ørsteds egen politik om, at FFO i forhold til justeret nettogæld skal være over \ffoGraense{} pct. Det er det nøgletal, Ørsted styrer efter for at holde en solid investment grade-rating, og det er det, der afgør, om hybridens egenkapitalandel har en værdi i 2027.
+
+\subsection{Kreditnøgletallet i dag}
+
+Figur~\ref{fig:kreditnoegletal} viser nøgletallet pr.\ kvartal. Det lå under \ffoGraense{} pct.\ fra 2023 til og med tredje kvartal 2025 med et lavpunkt på \ffoRatioMin{} pct.\ i \ffoRatioMinPeriode. Emissionen og frasalgene løftede det til \ffoRatioQto{} pct.\ pr.\ 30.\ juni 2026. Med en FFO for 2027 på \ffoNegen{} mia.\ kr.\ som i afsnit~\ref{sec:vaegte} kan Ørsted bære en justeret nettogæld på \adjNibdKapacitet{} mia.\ kr. Ved cut-off var den \adjNibd{} mia.\ kr. Målt på Ørsteds egen grænse var der altså plads til yderligere \luftQto{} mia.\ kr.\ i justeret nettogæld. I den forstand er Ørsted overkapitaliseret i dag.
+
+\begin{figure}[ht]
+  \centering
+  \includegraphics[width=\linewidth]{opgave/figurer/kreditnoegletal.pdf}
+  \caption{FFO i forhold til justeret nettogæld pr.\ kvartal med FFO for de seneste 12 måneder. Den prikkede linje er tredje kvartal 2026, som er offentliggjort efter cut-off. De stiplede linjer er fremskrivningerne til udgangen af 2027 i tabel~\ref{tab:fremskrivning}.}
+  \label{fig:kreditnoegletal}
+\end{figure}
+
+\subsection{Fremskrivning til 2027}
+
+Overkapitaliseringen er midlertidig. Ifølge emissionsprospektet investerer Ørsted ca.\ 145 mia.\ kr.\ brutto i 2025 til 2027 \citep{orsted2025prospekt}, og guidance for 2026 er 50 til 55 mia.\ kr.\ \citep{orsted2026h1}. Ørsted investerede \invAarFem{} mia.\ kr.\ i 2025 og \invHetSeks{} mia.\ kr.\ i første halvår 2026. Med midtpunktet af guidance mangler der derfor \invHtoSeks{} mia.\ kr.\ i andet halvår 2026 og \invSyv{} mia.\ kr.\ i 2027, i alt \invRest{} mia.\ kr. Over for det står en FFO på \ffoRestBasis{} mia.\ kr.\ i samme periode, beregnet med konsensus for EBITDA og samme forhold mellem FFO og EBITDA som i afsnit~\ref{sec:vaegte}.
+
+Tabel~\ref{tab:fremskrivning} viser resultatet. I basisscenariet antager vi ingen frasalg efter juni 2026. Så stiger den justerede nettogæld til \slutAdjBasis{} mia.\ kr.\ ved udgangen af 2027, og nøgletallet falder til \ffoRatioBasis{} pct. Luften til grænsen er kun \luftBasis{} mia.\ kr. Frasalgsprogrammet sigtede mod mere end 35 mia.\ kr.\ i 2025 og 2026, og der er indtil videre kommet \frasalgFem{} og \frasalgHetSeks{} mia.\ kr. Gennemføres de resterende \frasalgRest{} mia.\ kr., ender nøgletallet på \ffoRatioFrasalg{} pct.
+
+\begin{table}[ht]
+  \centering\footnotesize
+  \setlength{\tabcolsep}{4pt}
+  \caption{Fremskrevet justeret nettogæld og kreditnøgletal ved udgangen af 2027}
+  \label{tab:fremskrivning}
+  \input{opgave/tabeller/fremskrivning}
+  \tabelnote{Mia.\ kr. Start er den justerede nettogæld ved udgangspunktet. Investeringer er resten af planen på 145 mia.\ kr.\ for 2025 til 2027 med 52,5 mia.\ kr.\ i 2026. FFO er konsensus for EBITDA i 2026 og 2027 ganget med forholdet mellem FFO og EBITDA de seneste 12 måneder til juni 2026. Luft er afstanden til en justeret nettogæld på \adjNibdKapacitet{} mia.\ kr., hvor nøgletallet er \ffoGraense{} pct. Arbejdskapital, tax equity, partnerfinansiering og udbytte indgår ikke.}
+\end{table}
+
+Fremskrivningen udelader arbejdskapital, tax equity, partnernes finansiering af frasolgte projekter og et eventuelt udbytte for 2026. Tredje kvartal 2026, som ligger efter cut-off, viser, at de poster ikke er små. Den justerede nettogæld steg til \adjNibdQtre{} mia.\ kr., og nøgletallet faldt til \ffoRatioQtre{} pct. Tager vi udgangspunkt i tallene pr.\ 30.\ september 2026, ender nøgletallet på \ffoRatioStartQtre{} pct.\ i 2027, altså under grænsen. Basisscenariet er derfor snarere optimistisk end pessimistisk.
+
+Konklusionen er, at likviditeten fra emissionen og frasalgene er brugt ved udgangen af 2027, medmindre frasalgsprogrammet bliver gennemført. Det passer med målstrukturen på \wDMaal{} pct.\ gæld i afsnit~\ref{sec:vaegte}, som netop er den gæld, Ørsted kan bære ved grænsen. Det betyder også, at hybridbeslutningen falder på det tidspunkt, hvor Ørsted har mindst luft til ratingen. Mister den hybrid på \hybridDkk{} mia.\ kr., der kan indfries i 2027, sin egenkapitalandel, stiger den justerede nettogæld med \tabtAndel{} mia.\ kr., og nøgletallet i basisscenariet falder fra \ffoRatioBasis{} til \ffoRatioUdenHybrid{} pct.
+
+\subsection{Hybridkapitalens rolle og prisen på ratingkapacitet}
+
+Ørsted bruger mere hybridkapital end peers. Hybriderne udgjorde i gennemsnit \wHorstedFemAar{} pct.\ af Ørsteds kapital i markedsværdi over de seneste fem år mod \wHpeers{} pct.\ for RWE, EDPR, Iberdrola og SSE. Spørgsmålet er, om det er en billig måde at holde ratingen på.
+
+En krone hybrid tæller som en halv krone egenkapital og en halv krone gæld hos Moody's og Fitch. Den finansiering, der giver samme ratingeffekt uden hybrid, er derfor en halv krone ny egenkapital og en halv krone seniorgæld. Tabel~\ref{tab:ratingkapacitet} sammenligner de to på to måder.
+
+\begin{table}[ht]
+  \centering\small
+  \caption{Årlig pris på ratingneutral finansiering i pct.\ af beløbet}
+  \label{tab:ratingkapacitet}
+  \input{opgave/tabeller/ratingkapacitet}
+  \tabelnote{Omkostningen efter skat bruger $k_H = \kh$ pct., $k_D = \kd$ pct.\ og $k_E = \kEMaal$ pct.\ fra afsnit~\ref{sec:kapitalomkostning}, og skattesatsen er \skat{} pct. Skattefordelen er skattesatsen gange den fradragsberettigede rente. Forskellen i første kolonne er alternativets omkostning minus hybridens, og i anden kolonne hybridens skattefordel minus alternativets.}
+\end{table}
+
+Med kapitalomkostningerne fra afsnit~\ref{sec:kapitalomkostning} koster hybriden \ratingCapmHybrid{} pct.\ om året efter skat, mens alternativet koster \ratingCapmAlternativ{} pct. Forskellen på \ratingCapmForskel{} procentpoint svarer til ca.\ \ratingCapmMio{} mio.\ kr.\ om året på en hybrid af samme størrelse som den, der kan indfries i 2027. Det er dog en overvurdering. Egenkapitalens afkastkrav er en kompensation for risiko og ikke en kontant omkostning. Efter \citet{modigliani1963} skaber hybriden kun værdi gennem den ekstra skattefordel, fordi kuponen på hele beløbet er fradragsberettiget, mens alternativet kun giver fradrag på den halve krone gæld. Den forskel er \ratingSkatForskel{} procentpoint eller ca.\ \ratingSkatMio{} mio.\ kr.\ om året.
+
+To forhold trækker mod den høje ende. For det første koster en ny emission mere end afkastkravet. Ørsted gennemførte i 2025 en fortegningsemission med stor rabat, og \citet{myers1984} og \citet{eckbo1992} viser, at aktieemissioner sender et negativt signal og derfor er den dyreste finansieringskilde. En ny emission et år efter den forrige er ikke realistisk. For det andet viser \citet{kisgen2006}, at selskaber tæt på en ratinggrænse undgår at udstede gæld, fordi en nedjustering har reelle omkostninger. Ørsted er ratet Baa2 og BBB, to trin over grænsen til non-investment grade, og har et negativt outlook hos Moody's. Hybridkapitalen er derfor den billigste måde at skaffe ratingkapacitet på, så længe nøgletallet ligger tæt på grænsen.
+
+\subsection{Statsejerskab og to ratingbureauer}
+
+Staten ejer 50,1 pct.\ af Ørsted. Det har to konsekvenser for hybridkapitalen. For det første giver Moody's et trin oven i Ørsteds selvstændige kreditvurdering for statsstøtte, og \citet{borisova2011} viser, at statsejerskab kan sænke gældsomkostningen gennem en implicit garanti. For det andet skal staten tegne sin andel af enhver ny emission for at bevare majoriteten, som den gjorde i 2025. Hybridkapital styrker ratingen uden at udvande aktionærerne og uden at kræve nye penge fra staten. Det gør hybriden særligt attraktiv for et selskab med en majoritetsejer, der ikke uden videre kan eller vil skyde mere kapital ind.
+
+Opsigelsen af S\&P i juli 2026 ændrer reglerne for hybriden. S\&P ville have fjernet egenkapitalandelen ved nulstillingen i december 2027 og havde et loft over hybridkapitalen på 15 pct.\ af den samlede kapitalisering. Moody's giver fortsat 50 pct., og ifølge termsheetet giver Fitch 50 pct.\ frem til 2042. Med de to bureauer beholder hybriden altså sin ratingværdi, også hvis den ikke indfries. \citet{bongaerts2012} viser, at et tredje bureau især betyder noget, når de to andre er uenige omkring grænsen til non-investment grade. S\&P var det bureau, der lå lavest med BBB$-$, og med Moody's og Fitch to trin over grænsen er den risiko mindre. Prisen er, at Ørsted nu har færre bureauer at sprede vurderingen på, og at det næste negative skridt fra Moody's vejer tungere.
+
+\subsection{Delkonklusion}
+
+Ørsted var overkapitaliseret ved cut-off med et kreditnøgletal på \ffoRatioQto{} pct.\ mod en grænse på \ffoGraense{} pct., men overkapitaliseringen er midlertidig. Investeringsplanen bruger luften op, og uden yderligere frasalg ender nøgletallet omkring \ffoRatioBasis{} pct.\ ved udgangen af 2027. Hybridkapital er den billigste måde at holde ratingen på uden en ny emission. Den sparer mellem \ratingSkatMio{} og \ratingCapmMio{} mio.\ kr.\ om året i forhold til ny egenkapital pr.\ \hybridDkk{} mia.\ kr. Statsejerskabet gør hybriden mere attraktiv, og opsigelsen af S\&P betyder, at hybriden beholder sin egenkapitalandel efter 2027. Ørsted bør derfor bevare sin beholdning af hybridkapital. Spørgsmålet i næste afsnit er, om det sker billigst ved at indfri og udstede en ny hybrid eller ved at lade den gamle løbe.

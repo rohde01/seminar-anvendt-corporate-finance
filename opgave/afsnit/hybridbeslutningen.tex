@@ -1,0 +1,98 @@
+\section{Hybridbeslutningen}
+\label{sec:hybridbeslutning}
+
+Afsnittet besvarer det tredje underspørgsmål. Hybriden på 600 mio.\ EUR kan indfries fra 9.\ september til 9.\ december 2027. Indfries den ikke, nulstilles kuponen til den 5-årige EUR-swaprente plus \marginNulstilling{} basispoint frem til december 2032, hvor marginen stiger med 25 basispoint. Vi sammenligner tre muligheder i perioden fra 2027 til 2032:
+\begin{enumerate}
+  \item Indfri og udsted en ny hybrid med fem års løbetid til første nulstilling.
+  \item Indfri og finansiér med seniorgæld eller likviditet.
+  \item Lad hybriden løbe til den nulstillede kupon.
+\end{enumerate}
+Mulighederne sammenlignes på tre ting. Den første er nutidsværdien af kuponerne og udstedelsesomkostningerne efter skat. Den anden er effekten på kreditnøgletallet fra afsnit~\ref{sec:kapitalstruktur}, og den tredje er omdømmet på hybridmarkedet. Strømmene diskonteres med hybridomkostningen $k_H = \kh$ pct.\ fra afsnit~\ref{sec:hybridomkostning} og ikke med WACC. Det er finansieringsstrømme med samme risiko som hybriden, mens WACC afspejler risikoen på Ørsteds aktiver.
+
+\subsection{Swaprenten og den nulstillede kupon}
+
+Den 5-årige swaprente var \swapFemSpot{} pct.\ ved cut-off. Forwardrenten for en 5-årig swap, der starter i december 2027, er \swapFemFwd{} pct.\ ud fra swapkurven samme dag. Lader Ørsted hybriden løbe, bliver kuponen derfor ca.\ \kuponNulstillet{} pct. Swaprenten er den samme i alle tre muligheder, fordi en ny hybrid og ny seniorgæld også prissættes over swaprenten. Den går derfor ud af sammenligningen, og det er kun marginerne, der afgør beslutningen. Det er grunden til, at vi ikke laver scenarier for swaprenten.
+
+\subsection{Prisen på en ny hybrid}
+
+Vi estimerer marginen på en ny hybrid med 5,25 år til første nulstilling på to måder.
+
+Den første bygger på \nyeHybriderAlle{} EUR-hybrider udstedt af europæiske forsynings- og energiselskaber fra januar 2024 til september 2026. For \nyeHybriderN{} af dem kender vi både margin, løbetid til første nulstilling og instrumentrating. Tabel~\ref{tab:hybrid_margin} viser en regression af marginen på udstedelsestidspunkt, løbetid og rating. Markedet er strammet med \marginTidKoef{} basispoint om året, hvert års løbetid koster \marginLoebetidKoef{} basispoint, og hvert trin lavere rating koster \marginNotchKoef{} basispoint. Regressionen forklarer \marginRtwo{} af variationen. For en hybrid med Ørsteds instrumentrating Ba1 og BB+ udstedt ved cut-off giver den en margin på \marginReg{} basispoint med et 95 pct.\ konfidensinterval fra \marginRegLav{} til \marginRegHoej{} basispoint. Til sammenligning lå marginerne på hybrider med op til 6,5 år til nulstilling i 2026 mellem \marginToNiSeksMin{} og \marginToNiSeksMax{} basispoint med en median på \marginToNiSeksMedian.
+
+\begin{table}[ht]
+  \centering\small
+  \caption{Marginen på nye hybrider fra europæiske forsynings- og energiselskaber}
+  \label{tab:hybrid_margin}
+  \input{opgave/tabeller/hybrid_margin}
+  \tabelnote{OLS med margin over mid-swap i basispoint som afhængig variabel. Robuste standardfejl. Instrumentratingen er gennemsnittet af bureauernes ratings omsat til trin, hvor Baa3 og BBB$-$ er 10 og Ba1 og BB+ er 11. Ørsteds egen hybrid fra 2024 indgår.}
+\end{table}
+
+Den anden metode bygger på Ørsteds egne hybrider. Deres I-spænd til nulstilling lå mellem \iHybridMin{} og \iHybridMax{} basispoint ved cut-off. Forlænget lineært til 5,25 år giver det \iHybridSek{} basispoint. En ny udstedelse skal normalt prissættes lidt over de eksisterende obligationer for at tiltrække investorer. Vi antager en nyudstedelsespræmie på \nip{} basispoint og får en margin på \marginSek{} basispoint.
+
+De to metoder giver et spænd fra \marginReg{} til \marginSek{} basispoint. Forskellen skyldes især to ting. Regressionen fanger ikke den selskabsspecifikke risiko, som markedet stadig lægger på Ørsted, og som vi så i den høje idiosynkratiske volatilitet i afsnit~\ref{sec:kapitalomkostning}. Omvendt bygger den anden metode på indikative kurser og en forlængelse ud over den længste hybrid. Vi bruger gennemsnittet på \marginNy{} basispoint som centralt estimat. Det ligger tæt på de \marginNulstilling{} basispoint ved nulstillingen, sådan som vi forventede.
+
+\subsection{Seniorgæld}
+
+Ørsteds seniorobligationer havde et I-spænd på \iSeniorFem{} basispoint ved fem års løbetid. Seniorgæld er altså ca.\ \seniorForskel{} basispoint billigere end en ny hybrid. Forskellen er den pris, investorerne kræver for at stå bag seniorkreditorerne og for risikoen for udskudte kuponer. Det er samtidig prisen for den halve egenkapitalandel, som seniorgælden ikke giver.
+
+\subsection{Hvad forventer markedet?}
+
+Kursen på hybriden var \dirtyNitten{} inklusive påløbne renter ved cut-off. Diskonteres pengestrømmene med Z-spændkurven for Ørsteds øvrige hybrider, er værdien \vIndfri, hvis den indfries i 2027, og \vLoeb, hvis den løber til 2032 med den nulstillede kupon. Kursen ligger over begge værdier. Hybriden handles med et Z-spænd på \zNittenCall{} basispoint til call, mens kurven giver \zKurveCall{} basispoint ved samme løbetid. Markedet prissætter den altså som et kort papir, der bliver indfriet. Det stemmer med emissionsprospektet, hvor Ørsted selv skriver, at markedet generelt forventer indfrielse \citep{orsted2025prospekt}. Forskellen mellem de to værdier er dog kun ca.\ et kurspoint og mindre end usikkerheden på de indikative kurser, så vi kan ikke udlede en præcis sandsynlighed. Renten på 4,41 pct.\ til call er altså ikke i sig selv et tegn på, at markedet tvivler på indfrielsen.
+
+\subsection{Sammenligning af de tre muligheder}
+
+Tabel~\ref{tab:hybrid_muligheder} samler resultatet. Nutidsværdien er pr.\ 9.\ december 2027 og omfatter kuponerne frem til 2032 efter skat og udstedelsesomkostninger. Vi antager omkostninger på \omkHybrid{} pct.\ af beløbet for en ny hybrid og \omkSenior{} pct.\ for seniorgæld. Annuitetsfaktoren for fem år ved $k_H$ er \annuitet.
+
+\begin{table}[ht]
+  \centering\small
+  \setlength{\tabcolsep}{4pt}
+  \caption{De tre muligheder for hybriden i perioden 2027 til 2032}
+  \label{tab:hybrid_muligheder}
+  \input{opgave/tabeller/hybrid_muligheder}
+  \tabelnote{Margin over 5-årig swap i basispoint. Kupon i pct.\ med forwardswaprenten på \swapFemFwd{} pct. NV er nutidsværdien efter skat 9.\ december 2027 af kuponer og udstedelsesomkostninger i mio.\ EUR, diskonteret med $k_H = \kh$ pct. FFO er kreditnøgletallet ved udgangen af 2027 i pct.\ i basisscenariet og med frasalgsprogrammet gennemført fra tabel~\ref{tab:fremskrivning}. Seniorgæld fjerner hybridens egenkapitalandel på \tabtAndel{} mia.\ kr.}
+\end{table}
+
+\textbf{Ny hybrid mod at lade den løbe.} Med den centrale margin koster en ny hybrid \nvNyHybrid{} mio.\ EUR mod \nvLoeb{} mio.\ EUR ved at lade den gamle løbe. Besparelsen ved at lade den løbe er kun \besparelseLoeb{} mio.\ EUR efter skat og kommer næsten udelukkende fra de sparede udstedelsesomkostninger. Kan en ny hybrid udstedes til en margin under \breakEvenMargin{} basispoint, er det billigst at indfri, selv før omdømmet regnes med. Det gælder for regressionens estimat på \marginReg{} basispoint. Ved det høje estimat på \marginSek{} basispoint er besparelsen \besparelseSek{} mio.\ EUR. Begge muligheder bevarer egenkapitalandelen hos Moody's og Fitch, så ratingen er den samme.
+
+\textbf{Seniorgæld.} Seniorgæld er klart billigst i kontanter og sparer \besparelseSenior{} mio.\ EUR i forhold til en ny hybrid. Til gengæld mister Ørsted egenkapitalandelen, og nøgletallet falder til \ffoMulBasisUden{} pct.\ i basisscenariet, under Ørsteds grænse. Med prisen på ratingkapacitet fra tabel~\ref{tab:ratingkapacitet} koster det tabte \ratingOmkSenior{} mio.\ EUR over fem år målt med CAPM og \ratingSkatSenior{} mio.\ EUR målt med skattefordelen. Seniorgæld er altså kun billigere, hvis Ørsted kan købe ratingkapaciteten tilbage til den lave pris, og det kræver ny egenkapital, som ikke er realistisk et år efter emissionen. Gennemføres frasalgsprogrammet, er nøgletallet \ffoMulFrasalgUden{} pct.\ også uden hybriden. Så har ratingkapaciteten ingen værdi i 2027, og seniorgæld eller likviditet er den billigste løsning. Ørsted skriver dog i prospektet, at hybriden skal refinansieres for at bevare beholdningen af hybridkapital, og afsnit~\ref{sec:kapitalstruktur} viser, at luften er væk igen, når investeringerne efter 2027 skal finansieres.
+
+\subsection{Omdømmeomkostningen}
+
+Hvis Ørsted lader hybriden løbe, kan investorerne kræve en højere margin på Ørsteds næste hybrider, fordi de ikke længere kan regne med indfrielse ved første call. Ørsteds tre EUR-hybrider med første nulstilling i 2028, 2029 og 2031 er på i alt \fremtidigeEur{} mio.\ EUR. Skal de refinansieres med et tillæg på én basispoint i fem år, koster det \prBp{} mio.\ EUR i nutidsværdi efter skat. Én basispoint på den hybrid, der kan indfries i 2027, er kun værd \prBpNu{} mio.\ EUR. Et tillæg på de fremtidige hybrider vejer altså \faktor{} gange så tungt som marginen på den hybrid, beslutningen handler om.
+
+Break-even er derfor lav. Med den centrale margin ædes besparelsen ved at lade hybriden løbe af et tillæg på \breakEven{} basispoint. Med den høje margin på \marginSek{} basispoint er break-even \breakEvenSek{} basispoint. Tabel~\ref{tab:hybrid_foelsomhed} viser, hvordan resultatet afhænger af marginen på en ny hybrid og af tillægget.
+
+\begin{table}[ht]
+  \centering\small
+  \caption{Fordel ved at lade hybriden løbe frem for at indfri og udstede en ny}
+  \label{tab:hybrid_foelsomhed}
+  \input{opgave/tabeller/hybrid_foelsomhed}
+  \tabelnote{Nutidsværdi efter skat i mio.\ EUR. Rækker er marginen på en ny hybrid i basispoint og kolonner tillægget på Ørsteds tre næste EUR-hybrider i deres første fem år. Positive tal betyder, at det betaler sig at lade hybriden løbe.}
+\end{table}
+
+Spørgsmålet er, om et tillæg på 10 basispoint eller mere er sandsynligt. Vi kan ikke måle det direkte. Det ville kræve en event study af spændene omkring tidligere udeladte calls, og de fleste ligger før den kurshistorik, vi har adgang til uden Bloomberg. I stedet bruger vi de \callsAlle{} udeladte første calls i tabel~\ref{tab:udeladte_calls} til at vurdere, om tillægget er plausibelt. Kun \callsMaalt{} af dem har en dokumenteret markedsreaktion.
+
+\begin{table}[ht]
+  \centering\small
+  \caption{Udeladte første calls fordelt på udsteder og situation}
+  \label{tab:udeladte_calls}
+  \input{opgave/tabeller/udeladte_calls}
+  \tabelnote{Presset betyder, at udstederen havde svækket kreditværdighed, manglende markedsadgang eller statsstøtte ved beslutningen. Målt reaktion er antallet af sager, hvor vi har fundet en dokumenteret kursreaktion. Santander, Deutsche Bank og Raiffeisen indgår med to sager hver og Aroundtown og Grand City med flere.}
+\end{table}
+
+Sagerne falder i to grupper. Alle \callsBankSund{} udeladte calls fra sunde udstedere er AT1-obligationer i banker, hvor en økonomisk vurdering af hver call er accepteret af markedet og tilsynet. Santander i 2019 er det bedste eksempel. Beslutningen var ventet, kursen faldt kun 1 til 2 point, og det blev kaldt en ikke-begivenhed. Alligevel blev Santanders næste AT1 i 2020 prissat over den skønnede fair value. Alle \callsSelskabPresset{} udeladte calls på selskabshybrider kom fra pressede udstedere, især tyske og svenske ejendomsselskaber samt Lufthansa under statsstøtte. Aroundtowns hybrider faldt 18 til 25 point, da selskabet undlod at indfri og antydede udskudte kuponer. \citet{deng2025} viser for banker, at en udeladt call bliver læst som et signal om finansielle problemer, og at det øger spændene og omkostningen ved nye udstedelser.
+
+For Ørsted peger det mod et tillæg over break-even. Ingen europæisk forsyningsvirksomhed i datasættet har undladt at indfri en hybrid, og alle selskaber, der har gjort det, var i problemer. Ørsted blev rekapitaliseret for et år siden og har selv skrevet, at markedet forventer indfrielse. En udeladt call vil derfor sandsynligvis blive læst som et tegn på, at Ørsted mangler adgang til kapital, og ikke som en økonomisk vurdering som Santanders. Hertil kommer, at Ørsted i prospektet advarer om, at en udeladt call kan forringe egenkapitalandelen hos bureauerne. Det skal være et meget lille tillæg, før det betaler sig at lade hybriden løbe.
+
+\subsection{Beslutningsregel}
+
+Resultaterne kan samles i en enkel regel. Lad $m$ være marginen på en ny hybrid og $\Delta$ tillægget på Ørsteds næste hybrider ved en udeladt call. Det betaler sig at lade hybriden løbe, hvis
+\begin{equation}
+  m > \breakEvenMargin + \faktor \cdot \Delta \quad \text{basispoint}.
+  \label{eq:beslutningsregel}
+\end{equation}
+Konstanten på \breakEvenMargin{} basispoint er marginen ved nulstillingen fratrukket de sparede udstedelsesomkostninger, og faktoren på \faktor{} er forholdet mellem værdien af en basispoint på de fremtidige hybrider og på den hybrid, der kan indfries. Med et tillæg på 10 basispoint skal en ny hybrid koste mere end ca.\ \graenseTi{} basispoint, før det betaler sig at lade den løbe. Det er over begge vores estimater. Seniorgæld eller likviditet er kun et alternativ, hvis frasalgsprogrammet er gennemført, så nøgletallet ligger klart over \ffoGraense{} pct.\ også uden hybridens egenkapitalandel.
+
+\subsection{Delkonklusion}
+
+Prisen på en ny hybrid ligger tæt på marginen ved nulstillingen. Vores estimater går fra \marginReg{} til \marginSek{} basispoint mod \marginNulstilling{} basispoint, så besparelsen ved at lade hybriden løbe er højst \besparelseSek{} mio.\ EUR efter skat. Et tillæg på \breakEvenSek{} basispoint på Ørsteds næste hybrider er nok til at æde den, og alle tidligere udeladte calls på selskabshybrider kom fra pressede udstedere. Seniorgæld er billigst i kontanter, men bringer kreditnøgletallet under Ørsteds grænse i 2027, medmindre frasalgsprogrammet bliver gennemført. Ørsted bør derfor indfri hybriden og refinansiere den med en ny hybrid, medmindre marginen på en ny hybrid overstiger grænsen i \eqref{eq:beslutningsregel}.
