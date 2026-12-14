@@ -30,7 +30,7 @@ import numpy as np
 import pandas as pd
 import statsmodels.formula.api as smf
 
-from beregn_wacc import SKAT
+from beregn_wacc import SKAT, damodaran_spaend
 from estimer_obligationsrenter import aaa_kurve, læs_obligationer, påløbne, swapkurve
 from faelles import CUTOFF, RAA, RESULTATER, ROD, gem, gem_makroer, gem_tabel, tal
 from kapitalstruktur import EGENKAPITALANDEL
@@ -180,6 +180,12 @@ def fremtidige_hybrider(dkk_per: dict) -> pd.DataFrame:
     return hyb[hyb["aar_fra_2027"] <= 5].sort_values("foerste_nulstilling")
 
 
+def senior_nominel_eur(dkk_per: dict) -> float:
+    obl = pd.read_csv(ROD / "data" / "obligationer.csv")
+    sen = obl[obl["type"] == "senior"]
+    return float(sum(r["nominel_mio"] * (1 if r["valuta"] == "EUR" else dkk_per["GBP"] / dkk_per["EUR"]) for _, r in sen.iterrows()))
+
+
 def break_even(besparelse: float, fremtidige: pd.DataFrame, k_h: float) -> tuple[float, float]:
     """Tillæg i bp på de næste hybrider i deres første fem år, der æder besparelsen."""
     pr_bp = sum(
@@ -250,6 +256,11 @@ def main() -> None:
     rating_omk_senior = rating_capm * NOMINEL * a
     rating_skat = pris_rating.loc["hybrid", "skattefordel"] - pris_rating.loc["egenkapital_og_senior", "skattefordel"]
     rating_skat_senior = rating_skat * NOMINEL * a
+    besparelse_senior = mul.loc["ny_hybrid", "nv_efter_skat"] - mul.loc["senior", "nv_efter_skat"]
+    netto_senior = besparelse_senior - rating_skat_senior
+    senior_eur = senior_nominel_eur(dkk_per)
+    pr_bp_senior = senior_eur * 1e-4 * (1 - SKAT) * a
+    spaend_ig = damodaran_spaend("Ba1/BB+") - damodaran_spaend("Baa2/BBB")
 
     navne = {
         "ny_hybrid": "Indfri og udsted ny hybrid",
@@ -343,7 +354,12 @@ def main() -> None:
         "nvSenior": tal(mul.loc["senior", "nv_efter_skat"], 1),
         "nvLoeb": tal(mul.loc["loeb", "nv_efter_skat"], 1),
         "besparelseLoeb": tal(besparelse, 1),
-        "besparelseSenior": tal(mul.loc["ny_hybrid", "nv_efter_skat"] - mul.loc["senior", "nv_efter_skat"], 1),
+        "besparelseSenior": tal(besparelse_senior, 1),
+        "nettoSenior": tal(netto_senior, 1),
+        "seniorStockEur": tal(senior_eur / 1e3, 1),
+        "prBpSenior": tal(pr_bp_senior, 1),
+        "breakEvenSenior": tal(netto_senior / pr_bp_senior, 0),
+        "spaendIg": tal(spaend_ig * 1e4, 0),
         "ratingOmkSenior": tal(rating_omk_senior, 1),
         "ratingSkatSenior": tal(rating_skat_senior, 1),
         "breakEven": tal(be, 0),
