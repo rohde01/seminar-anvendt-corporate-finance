@@ -22,13 +22,15 @@ Scripts køres med [uv](https://docs.astral.sh/uv/), fx `uv run analyse/byg_afka
 
 ## Analyse
 
-Kapitalomkostningen beregnes med fire scripts i denne rækkefølge:
+Analysen køres med seks scripts i denne rækkefølge:
 
 ```bash
 uv run analyse/estimer_beta.py
 uv run analyse/estimer_obligationsrenter.py
 uv run analyse/beregn_wacc.py
 uv run analyse/implicit_kapitalomkostning.py
+uv run analyse/kapitalstruktur.py
+uv run analyse/hybridbeslutning.py
 ```
 
 | Script | Indhold |
@@ -37,6 +39,8 @@ uv run analyse/implicit_kapitalomkostning.py
 | `estimer_obligationsrenter.py` | Renter, Z- og I-spænd for EUR-obligationerne og betaer for gæld og hybrider |
 | `beregn_wacc.py` | Risikofri rente, markedsrisikopræmie, aktivbetaer, Vasicek, vægte og WACC |
 | `implicit_kapitalomkostning.py` | Implicit egenkapitalomkostning efter Gebhardt, Lee og Swaminathan |
+| `kapitalstruktur.py` | Kreditnøgletal, fremskrivning til 2027 og prisen på ratingkapacitet |
+| `hybridbeslutning.py` | Margin på en ny hybrid, de tre muligheder for hybriden og break-even for omdømmet |
 
 Resultaterne gemmes som CSV i `analyse/resultater`. Tabeller og nøgletal skrives som LaTeX til `opgave/tabeller` og figurer til `opgave/figurer`. Teksten i opgaven bruger nøgletallene som makroer, så den følger beregningerne. Opgaven kompileres fra roden af repositoriet, fx med `tectonic -Z search-path=. opgave/opgave.tex`.
 
