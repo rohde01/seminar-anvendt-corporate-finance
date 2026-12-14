@@ -1,0 +1,20 @@
+udsteder,call_dato,instrumenttype,presset,reaktion_maalt
+Banco Santander,2019-03-12,AT1,False,True
+Banco Santander,2023-09-29,AT1,False,False
+Deutsche Bank,2020-04-30,AT1,False,False
+Deutsche Bank,2025-04-30,AT1,False,True
+Raiffeisen Bank International,2022-12-15,AT1,False,False
+Raiffeisen Bank International,2025-06-15,AT1,False,False
+Deutsche Pfandbriefbank (pbb),2023-04-28,AT1,True,True
+Aroundtown (ATF Netherlands),2023-01-20,corporate hybrid,True,True
+Grand City Properties,2023-01-22,corporate hybrid,True,False
+Aroundtown (AT Securities),2023-07-21,corporate hybrid,True,False
+Grand City Properties,2023-10-24,corporate hybrid,True,False
+Unibail-Rodamco-Westfield,2023-10-25,corporate hybrid,True,True
+Aroundtown,2024-01-17,corporate hybrid,True,False
+Aroundtown,2024-06-25,corporate hybrid,True,False
+Aroundtown,2024-12-23,corporate hybrid,True,False
+Aroundtown,2025-01-12,corporate hybrid,True,False
+Deutsche Lufthansa,2021-02-12,corporate hybrid,True,True
+Samhällsbyggnadsbolaget i Norden (SBB),2025-01-30,corporate hybrid,True,False
+CPI Property Group,2025-10-16,corporate hybrid,True,False
