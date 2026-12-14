@@ -41,6 +41,9 @@ NAVNE = {"orsted": "Ørsted", "rwe": "RWE", "edpr": "EDPR", "iberdrola": "Iberdr
 MIN_AAR_TIL_NULSTILLING = 2
 HYBRID_GBP = "XS2293681685"
 UDSTEDELSE_NYE_AKTIER = pd.Timestamp("2025-10-31")  # Nye aktier fra emissionen er udstedt i oktober 2025.
+# Kilde: note 4 i delårsrapporten for 9M 2026. Rente efter skat i USD og mia. kr. pr. +50 bp.
+USA_RENTE = (0.0675, 0.0775)
+USA_NEDSKRIVNING_50BP = {"Sunrise Wind": 1.3, "Revolution Wind": 0.4, "South Fork": 0.2, "Block Island": 0.0, "Onshore US": 0.3}
 
 
 def sidste(df: pd.DataFrame, dato=CUTOFF) -> pd.Series:
@@ -542,6 +545,17 @@ def main() -> None:
     makroer["waccBetaHoej"] = tal(følsomhed.loc[0.75, 0.05], 2, True)
     makroer["waccLav"] = tal(følsomhed.loc[0.55, 0.045], 2, True)
     makroer["waccHoej"] = tal(følsomhed.loc[0.75, 0.055], 2, True)
+
+    wacc_usd = scenarier.loc["maal", "wacc_usd"]
+    pr_50bp = sum(USA_NEDSKRIVNING_50BP.values())
+    makroer |= {
+        "usaRenteLav": tal(USA_RENTE[0], 2, True),
+        "usaRenteHoej": tal(USA_RENTE[1], 2, True),
+        "usaGabLav": tal(wacc_usd - USA_RENTE[1], 1, True),
+        "usaGabHoej": tal(wacc_usd - USA_RENTE[0], 1, True),
+        "usaNedskrivningPrHalv": tal(pr_50bp, 1),
+        "usaEkstraNedskrivning": tal((wacc_usd - np.mean(USA_RENTE)) / 0.005 * pr_50bp, 0),
+    }
     gem_makroer("tal_wacc", makroer)
 
     pd.set_option("display.width", 200)
