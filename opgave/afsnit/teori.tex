@@ -1,0 +1,64 @@
+\section{Teori og litteratur}
+\label{sec:teori}
+
+Afsnittet giver rammen for analysen. Det er delt i tre dele, der svarer til de tre underspørgsmål, og hver del slutter med en forventning til Ørsted, som analysen vender tilbage til. Tabel~\ref{tab:ramme} samler forventningerne.
+
+\subsection{Kapitalomkostning og risiko}
+\label{sec:teori_kapital}
+
+\citet{modigliani1958} viser, at virksomhedens kapitalomkostning uden skat er uafhængig af finansieringen. Mere gæld gør egenkapitalen mere risikabel, og det højere afkastkrav opvejer, at gælden er billigere. Med selskabsskat sænker gælden kapitalomkostningen gennem skatteskjoldet \citep{modigliani1963}. Med hybridkapital som tredje kapitalkilde bliver kapitalomkostningen efter skat
+\begin{equation}
+  \text{WACC} = \frac{E}{V}\,k_E + \frac{H}{V}\,k_H\,(1-t) + \frac{D}{V}\,k_D\,(1-t),
+  \label{eq:wacc}
+\end{equation}
+hvor $E$ er egenkapitalen, $H$ hybridkapitalen, $D$ nettorentebærende gæld, $V = E + H + D$ og $t$ skattesatsen. Ørsteds hybridkuponer er fradragsberettigede, og derfor indgår $k_H$ efter skat. Ratingbureauerne behandler hybriden som halvt egenkapital og halvt gæld, men det er en kreditvurdering og ikke en pris. Hybridens pris er det afkast, investorerne kræver for hybridens egen risiko, og den kan måles på hybridens kurser.
+
+Egenkapitalens beta afhænger af gearingen. Aktivbetaen er det vægtede gennemsnit af betaerne på kapitalkilderne,
+\begin{equation}
+  \beta_A = \frac{E}{V}\,\beta_E + \frac{H}{V}\,\beta_H + \frac{D}{V}\,\beta_D.
+  \label{eq:aktivbeta}
+\end{equation}
+Formlen svarer til \citet{harris1985} og forudsætter, at selskabet holder gearingen nogenlunde konstant, så skatteskjoldet har samme risiko som driften. Det er også den formel, \citet{koller2020} anbefaler. Gældens og hybridens beta bestemmer, hvor meget af aktivrisikoen der ligger i egenkapitalen. Sammen med \citet{modigliani1963} betyder \eqref{eq:aktivbeta}, at WACC kun ændrer sig med skatteskjoldet, når gearingen ændres, hvis betaen gearres konsistent op. Fejlen opstår, når en beta estimeret ved én gearing kombineres med vægte fra en anden.
+
+Efter CAPM prissættes kun systematisk risiko. Selskabsspecifik risiko kan diversificeres væk og hører derfor hjemme i pengestrømmene og ikke i diskonteringsrenten. \citet{pastor2013} viser dog, at politisk usikkerhed kan have sin egen risikopræmie, fordi den rammer mange selskaber på én gang. En sådan præmie slår kun delvist igennem i en historisk beta. Den implicitte kapitalomkostning hos \citet{gebhardt2001} er et alternativ, der ikke bygger på beta. Den er det afkast, der får aktiekursen til at svare til analytikernes forventninger, og den afhænger derfor af, om forventningerne er rigtige.
+
+Renten på en obligation er det lovede afkast. Det forventede afkast er lavere, fordi investorerne kan tabe ved misligholdelse. \citet{koller2020} anbefaler den lovede rente for investment grade-selskaber, fordi forskellen er lille, og fordi det er den rente, selskabet betaler for ny gæld. For hybrider er forskellen større, fordi investorerne også bærer risikoen for udskudte kuponer og for, at hybriden ikke indfries.
+
+Ørsteds samlede risiko er steget markant siden 2023, men meget af stigningen skyldes de amerikanske projekter. Efter CAPM forventer vi derfor, at betaen ikke er steget tilsvarende, og at valget mellem faktisk og målsat kapitalstruktur betyder lidt for WACC. Er den politiske risiko prissat som hos \citet{pastor2013}, viser det sig som en implicit kapitalomkostning over CAPM-estimatet.
+
+\subsection{Kapitalstruktur og rating}
+\label{sec:teori_struktur}
+
+Trade-off-teorien afvejer skatteskjoldet mod omkostningerne ved finansielle vanskeligheder. I den dynamiske model hos \citet{leland1994} falder den optimale gearing med aktivernes volatilitet og med omkostningerne ved konkurs. Er gælden for høj, opstår gældsoverhæng \citep{myers1977}. En del af værdien af nye investeringer tilfalder kreditorerne, og aktionærerne kan derfor fravælge investeringer med positiv nutidsværdi. Problemet løses ved at nedbringe gælden med ny egenkapital. Det beskriver Ørsteds situation i 2025 med en stor investeringsplan og en presset rating.
+
+Ny egenkapital er dog dyr. \citet{myers1984} viser, at en aktieemission sender et negativt signal, når ledelsen ved mere end investorerne, og at selskaber derfor foretrækker intern finansiering og gæld. \citet{eckbo1992} viser, at fortegningsemissioner især bruges, når de store aktionærer selv tegner, fordi det mindsker problemet med asymmetrisk information. Begge dele passer på Ørsted, hvor staten tegnede sin andel i 2025. De betyder også, at endnu en emission kort efter vil være dyr.
+
+I praksis styrer selskaber sjældent efter et teoretisk optimum. I surveyen hos \citet{graham2001} er finansiel fleksibilitet og kreditrating de vigtigste hensyn for CFO'er, når de vælger gæld. \citet{kisgen2006} viser, at selskaber tæt på en op- eller nedjustering udsteder mindre gæld, fordi ratinggrænser har diskrete omkostninger. Den vigtigste grænse er den til non-investment grade. Antallet af bureauer har også betydning. \citet{bongaerts2012} viser, at et tredje bureau især bruges som tiebreaker, når de to andre er uenige omkring den grænse. Endelig viser \citet{borisova2011}, at statsejerskab kan sænke gældsomkostningen gennem en implicit garanti.
+
+Vi forventer derfor, at Ørsted holder kreditnøgletallet tæt på sin egen grænse og ikke langt over den, så overkapitaliseringen efter emissionen er midlertidig. Når ny egenkapital er dyr, har ratingkapacitet en pris, og hybridkapital kan være den billigste måde at købe den på.
+
+\subsection{Hybridkapital og indfrielse}
+\label{sec:teori_hybrid}
+
+En hybrid er en efterstillet obligation med meget lang eller evig løbetid, hvor kuponen kan udskydes. Udstederen har ret til at indfri ved første call. Ellers nulstilles kuponen til swaprenten plus den oprindelige margin, ofte med et step-up på et senere tidspunkt. Ratingbureauerne giver typisk 50 pct.\ egenkapitalandel, mens kuponen er fradragsberettiget. Efter \citet{modigliani1963} skaber hybriden derfor værdi gennem den ekstra skattefordel i forhold til en ratingneutral blanding af egenkapital og gæld. Efter \citet{myers1984} skaber den også værdi ved at gøre en dyr emission unødvendig.
+
+Retten til at indfri er en option. Litteraturen om ikke-konvertible obligationer behandler call-beslutningen som et spørgsmål om, hvorvidt det er billigere at refinansiere end at beholde obligationen \citep{longstaff1994, king2000}. For en hybrid med nulstilling handler det om marginer. Indfrielse og en ny hybrid betaler sig, hvis marginen på den nye hybrid er lavere end marginen ved nulstillingen, fordi swaprenten indgår ens i begge.
+
+Den økonomiske regel forklarer dog ikke praksis. Markedet prissætter hybrider til første call, og næsten alle udstedere indfrier, også når det ikke betaler sig. Forklaringen er, at udstederen skal tilbage på markedet. En udeladt call kan læses som et signal om, at udstederen mangler adgang til kapital, på samme måde som en emission hos \citet{myers1984}. \citet{deng2025} viser for banker, at spændene stiger, og at nye udstedelser bliver dyrere, når en bank ikke indfrier. Omdømmeomkostningen rammer altså de fremtidige hybrider og ikke den, beslutningen handler om.
+
+Vi forventer derfor, at besparelsen ved at lade hybriden løbe er lille, når markedet for nye hybrider er stramt, og at omdømmet afgør beslutningen for et selskab, der netop er rekapitaliseret og skal udstede hybrider igen.
+
+\begin{table}[ht]
+  \centering\small
+  \caption{Teoretisk ramme og forventninger til Ørsted}
+  \label{tab:ramme}
+  \begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{3.6cm}>{\raggedright\arraybackslash}Xl@{}}
+    \toprule
+    Teori & Forventning til Ørsted & Afsnit \\
+    \midrule
+    Modigliani-Miller, CAPM, Pástor og Veronesi & Stigningen i risiko er overvejende selskabsspecifik. WACC afhænger lidt af kapitalstrukturen, når betaen gearres konsistent op & \ref{sec:kapitalomkostning} \\
+    Trade-off, pecking order, rating & Overkapitaliseringen er midlertidig, og hybridkapital er den billigste ratingkapacitet & \ref{sec:kapitalstruktur} \\
+    Call-politik og omdømme & Besparelsen ved at lade hybriden løbe er lille, og omdømmet afgør beslutningen & \ref{sec:hybridbeslutning} \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
