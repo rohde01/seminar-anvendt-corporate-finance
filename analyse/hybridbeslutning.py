@@ -19,7 +19,9 @@ sammenligner de tre muligheder i perioden 2027 til 2032.
 6. Omdømmeomkostningen vurderes som break-even. Det tillæg på Ørsteds næste hybrider, der æder
    besparelsen ved at lade hybriden løbe, sammenholdes med de 19 udeladte calls.
 
-Udstedelsesomkostningerne og nyudstedelsespræmien er antagelser og ikke målt.
+Udstedelsesomkostningerne svarer til gebyrerne på Ørsteds egne udstedelser. Hybriderne fra 2019 og 2021
+havde gebyrer på 0,40 og 0,45 pct., og seniorobligationerne med forfald i 2030, 2031 og 2035 0,28 til
+0,33 pct. Nyudstedelsespræmien følger Maitra, Salt og Satchell (2018) og er ikke målt for Ørsted.
 
 Kør efter beregn_wacc.py og estimer_obligationsrenter.py: uv run analyse/hybridbeslutning.py
 """
@@ -41,7 +43,7 @@ STEP_UP = pd.Timestamp("2032-12-09")
 AAR_NY_HYBRID = 5.25
 NYUDSTEDELSESPRAEMIE = 0.0015
 OMKOSTNING_HYBRID = 0.004
-OMKOSTNING_SENIOR = 0.002
+OMKOSTNING_SENIOR = 0.003
 RATING_ORSTED_HYBRID = "Ba1"
 NOTCH = {
     r: i
