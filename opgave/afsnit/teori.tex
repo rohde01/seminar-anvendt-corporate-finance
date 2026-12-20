@@ -9,14 +9,14 @@ Afsnittet giver rammen for analysen. Det er delt i tre dele, der svarer til de t
 
 \citet{modigliani1958} viser, at virksomhedens kapitalomkostning uden skat er uafhængig af finansieringen. Mere gæld gør egenkapitalen mere risikabel, og det højere afkastkrav opvejer, at gælden er billigere. Med selskabsskat sænker gælden kapitalomkostningen gennem skatteskjoldet \citep{modigliani1963}. Med hybridkapital som tredje kapitalkilde bliver kapitalomkostningen efter skat
 \begin{equation}
-  \text{WACC} = \frac{E}{V}\,k_E + \frac{H}{V}\,k_H\,(1-t) + \frac{D}{V}\,k_D\,(1-t),
+  \text{WACC} = \frac{E}{V}\,k_E + \frac{H}{V}\,k_H\,(1-t) + \frac{D}{V}\,k_D\,(1-t)
   \label{eq:wacc}
 \end{equation}
 hvor $E$ er egenkapitalen, $H$ hybridkapitalen, $D$ nettorentebærende gæld, $V = E + H + D$ og $t$ skattesatsen. Hybridkuponerne er fradragsberettigede. Ratingbureauernes opdeling i halvt egenkapital og halvt gæld er en kreditvurdering og ikke en pris. Hybridens pris er det afkast, investorerne kræver for dens egen risiko, og den kan måles på kurserne.
 
-Aktivbetaen er det vægtede gennemsnit af betaerne på kapitalkilderne,
+Aktivbetaen er det vægtede gennemsnit af betaerne på kapitalkilderne:
 \begin{equation}
-  \beta_A = \frac{E}{V}\,\beta_E + \frac{H}{V}\,\beta_H + \frac{D}{V}\,\beta_D.
+  \beta_A = \frac{E}{V}\,\beta_E + \frac{H}{V}\,\beta_H + \frac{D}{V}\,\beta_D
   \label{eq:aktivbeta}
 \end{equation}
 Formlen svarer til \citet{harris1985} og \citet{koller2020} og forudsætter, at gearingen holdes nogenlunde konstant, så skatteskjoldet har samme risiko som driften. Sammen med \citet{modigliani1963} betyder \eqref{eq:aktivbeta}, at WACC kun ændrer sig med skatteskjoldet, når gearingen ændres, hvis betaen gearres konsistent op. Fejlen opstår, når en beta estimeret ved én gearing kombineres med vægte fra en anden.
@@ -25,7 +25,7 @@ Efter CAPM prissættes kun systematisk risiko, og selskabsspecifik risiko hører
 
 Renten på en obligation er det lovede afkast, og det forventede afkast er lavere på grund af risikoen for misligholdelse. \citet{koller2020} anbefaler den lovede rente for investment grade-selskaber, fordi forskellen er lille, og fordi det er den rente, selskabet betaler for ny gæld.
 
-Ørsteds samlede risiko er steget markant siden 2023, men meget af stigningen skyldes de amerikanske projekter. Efter CAPM forventer vi derfor, at betaen ikke er steget tilsvarende, og at valget mellem faktisk og målsat kapitalstruktur betyder lidt for WACC. Er den politiske risiko prissat som hos \citet{pastor2013}, viser det sig som en implicit kapitalomkostning over CAPM-estimatet.
+Ørsteds samlede risiko er steget markant siden 2023, men meget af stigningen skyldes problemerne med de amerikanske projekter, som er selskabsspecifikke. Efter CAPM forventer vi derfor, at betaen ikke er steget tilsvarende, og at valget mellem faktisk og målsat kapitalstruktur kun har lille betydning for WACC. Er den politiske risiko prissat som hos \citet{pastor2013}, viser det sig som en implicit kapitalomkostning over CAPM-estimatet.
 
 \subsection{Kapitalstruktur og rating}
 \label{sec:teori_struktur}

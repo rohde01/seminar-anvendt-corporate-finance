@@ -66,7 +66,7 @@ Tabel~\ref{tab:hybrid_muligheder} samler resultatet. Nutidsværdien er pr.\ 9.\ 
 
 Hvis Ørsted lader hybriden løbe, kan investorerne kræve en højere margin på Ørsteds næste hybrider, fordi de ikke længere kan regne med indfrielse ved første call. Ørsteds tre EUR-hybrider med første nulstilling i 2028, 2029 og 2031 er på i alt \fremtidigeEur{} mio.\ EUR. Skal de refinansieres med et tillæg på én basispoint i fem år, koster det \prBp{} mio.\ EUR i nutidsværdi efter skat. Én basispoint på den hybrid, der kan indfries i 2027, er kun værd \prBpNu{} mio.\ EUR. Et tillæg på de fremtidige hybrider vejer altså \faktor{} gange så tungt som marginen på den hybrid, beslutningen handler om.
 
-Break-even er derfor lav. Med den centrale margin ædes besparelsen ved at lade hybriden løbe af et tillæg på \breakEven{} basispoint. Med den høje margin på \marginSek{} basispoint er break-even \breakEvenSek{} basispoint. Tabel~\ref{tab:hybrid_foelsomhed} viser, hvordan resultatet afhænger af marginen på en ny hybrid og af tillægget.
+Break-even er derfor lav. Med den centrale margin forsvinder besparelsen ved at lade hybriden løbe allerede ved et tillæg på \breakEven{} basispoint. Med den høje margin på \marginSek{} basispoint er break-even \breakEvenSek{} basispoint. Tabel~\ref{tab:hybrid_foelsomhed} viser, hvordan resultatet afhænger af marginen på en ny hybrid og af tillægget.
 
 \begin{table}[ht]
   \centering\small
@@ -87,7 +87,7 @@ For Ørsted peger det mod et tillæg over break-even. Ingen europæisk forsyning
 
 Resultaterne kan samles i en enkel regel. Lad $m$ være marginen på en ny hybrid og $\Delta$ tillægget på Ørsteds næste hybrider ved en udeladt call. Det betaler sig at lade hybriden løbe, hvis
 \begin{equation}
-  m > \breakEvenMargin + \faktor \cdot \Delta \quad \text{basispoint}.
+  m > \breakEvenMargin + \faktor \cdot \Delta \quad \text{basispoint}
   \label{eq:beslutningsregel}
 \end{equation}
 Konstanten på \breakEvenMargin{} basispoint er marginen ved nulstillingen fratrukket de sparede udstedelsesomkostninger, og faktoren på \faktor{} er forholdet mellem værdien af en basispoint på de fremtidige hybrider og på den hybrid, der kan indfries. Med et tillæg på 10 basispoint skal en ny hybrid koste mere end ca.\ \graenseTi{} basispoint, før det betaler sig at lade den løbe. Det er over begge vores estimater. Seniorgæld eller likviditet er kun et alternativ, hvis frasalgsprogrammet er gennemført, så nøgletallet ligger klart over \ffoGraense{} pct.\ også uden hybridens egenkapitalandel.

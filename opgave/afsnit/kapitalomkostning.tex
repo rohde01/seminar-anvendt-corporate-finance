@@ -6,7 +6,7 @@ Afsnittet besvarer det første underspørgsmål. Vi estimerer satserne i \eqref{
 
 \subsection{Risikofri rente}
 
-Vi bruger den 10-årige nulkuponrente fra ECB's AAA-kurve, som var \rf{} pct.\ den 30.\ september 2026. Den tyske var \rfBund{} pct., så valget af kurve betyder intet. Løbetiden følger \citet{koller2020} og passer til de lange pengestrømme fra havvindmølleparker.
+Vi bruger den 10-årige nulkuponrente fra ECB's AAA-kurve, som var \rf{} pct.\ den 30.\ september 2026. Den tyske var \rfBund{} pct., så valget af kurve betyder minimalt. Løbetiden følger \citet{koller2020} og passer til de lange pengestrømme fra havvindmølleparker.
 
 \subsection{Markedsrisikopræmie}
 
@@ -41,7 +41,7 @@ Aktivbetaen beregnes med \eqref{eq:aktivbeta} og markedsvægte i gennemsnit over
 
 Tabel~\ref{tab:aktivbeta} viser resultatet. På ugentlige afkast over fem år er peers' gennemsnitlige aktivbeta \betaApeers{} med en spredning på \betaApeersSd{} mellem selskaberne. Ørsteds egen aktivbeta er \betaAorsted{} med en standardfejl på \betaAorstedSe. Det er plausibelt, at Ørsted ligger over Iberdrola, hvis regulerede elnet giver stabil indtjening, og tæt på EDPR, der som Ørsted er et rent vedvarende energiselskab med stor anlægsaktivitet.
 
-Vi kombinerer de to kilder med \citet{vasicek1973}. Peers' gennemsnit og spredning er prior, og Ørsteds egen aktivbeta vægtes efter sin præcision. Ørsted får en vægt på \vaegtOrsted{} pct., og den samlede aktivbeta bliver $\beta_A = \betaA$ med en standardfejl på \betaAse. Blume-justeringen \citep{blume1971} bruges ikke, fordi den trækker mod markedets beta på 1. De øvrige vinduer giver Vasicek-betaer mellem 0,56 og 0,60. Vi foretrækker fem år med ugentlige afkast, fordi vinduet rummer både krisen og perioden efter emissionen.
+Vi kombinerer de to kilder med \citet{vasicek1973}. Peers' gennemsnit og spredning bruges som forhåndsestimat (prior), og Ørsteds egen aktivbeta vægtes efter sin præcision, så jo mere præcist den er estimeret, jo mere trækker den resultatet væk fra peers. Ørsted får en vægt på \vaegtOrsted{} pct., og den samlede aktivbeta bliver $\beta_A = \betaA$ med en standardfejl på \betaAse. Blume-justeringen \citep{blume1971} bruges ikke, fordi den trækker mod markedets beta på 1. De øvrige vinduer giver Vasicek-betaer mellem 0,56 og 0,60. Vi foretrækker fem år med ugentlige afkast, fordi vinduet rummer både krisen og perioden efter emissionen.
 
 \begin{table}[ht]
   \centering\small
@@ -54,19 +54,18 @@ Vi kombinerer de to kilder med \citet{vasicek1973}. Peers' gennemsnit og spredni
 Egenkapitalbetaen ved en given kapitalstruktur findes ved at løse \eqref{eq:aktivbeta} for $\beta_E$. Ved målkapitalstrukturen i afsnit~\ref{sec:vaegte} er den \betaEMaal, og ved den faktiske struktur er den \betaEFaktisk.
 
 \subsection{Gældsomkostning}
+\begin{figure}[!htb]
+  \centering
+  \includegraphics[width=\linewidth]{opgave/figurer/kreditspaend.pdf}
+  \caption{Ugentligt Z-spænd over ECB's AAA-kurve for Ørsteds EUR-seniorobligationer og hybrider. Hybridernes spænd er beregnet til første nulstilling. Gennemsnittet for seniorobligationerne skifter sammensætning, når nye obligationer udstedes.}
+  \label{fig:kreditspaend}
+\end{figure}
 
 De effektive renter på Ørsteds seks EUR-seniorobligationer gik ved cut-off fra 3,82 pct.\ for forfald i 2028 til 4,72 pct.\ for forfald i 2035, jf.\ tabel~\ref{tab:obligationer} i bilaget. Z-spændet over AAA-kurven stiger med \zSeniorHaeldning{} basispoint pr.\ år til forfald. Forlænget lineært til 10 år giver det et spænd på \zSeniorTi{} basispoint og $k_D = \kd$ pct. Damodarans ratingspænd for Baa2/BBB giver \kdSyntetisk{} pct., så markedsrenten ligger lidt over, hvad ratingen alene tilsiger, hvilket passer med Moody's negative outlook.
 
 Med gældsbetaen giver CAPM et forventet afkast på \kdCapm{} pct. Forskellen til den lovede rente er det forventede tab ved misligholdelse plus præmier for likviditet og usystematisk kreditrisiko. Vi bruger den lovede rente, jf.\ afsnit~\ref{sec:teori_kapital}, hvilket gør WACC ca.\ 0,1 procentpoint højere.
 
 Figur~\ref{fig:kreditspaend} viser, at seniorspændet på ca.\ 90 basispoint ved cut-off er lavere end toppen omkring 150 basispoint i 2022 og 2023, selv om Ørsted er blevet nedjusteret. Obligationsmarkedet har altså belønnet rekapitaliseringen, mens aktiemarkedet stadig prissætter betydelig selskabsspecifik risiko.
-
-\begin{figure}[ht]
-  \centering
-  \includegraphics[width=\linewidth]{opgave/figurer/kreditspaend.pdf}
-  \caption{Ugentligt Z-spænd over ECB's AAA-kurve for Ørsteds EUR-seniorobligationer og hybrider. Hybridernes spænd er beregnet til første nulstilling. Gennemsnittet for seniorobligationerne skifter sammensætning, når nye obligationer udstedes.}
-  \label{fig:kreditspaend}
-\end{figure}
 
 \subsection{Hybridkapitalens omkostning}
 \label{sec:hybridomkostning}
@@ -125,4 +124,4 @@ Forskellen til CAPM er mindre end usikkerheden på begge mål. Den kan tolkes so
 \subsection{Delkonklusion}
 \ansvarlig[5.1em]{Fælles}
 
-Ørsteds WACC er ca.\ \waccMaal{} pct.\ efter skat i EUR med et spænd på \waccBetaLav{} til \waccBetaHoej{} pct. Risikoen er steget siden 2023, men stigningen er overvejende selskabsspecifik, og kapitalstrukturen betyder lidt, så længe betaen gearres konsistent op. Ørsteds diskonteringsrenter for USA ligger under vores estimat, mens aktiekursen peger mod den øvre del af spændet. Til hybridbeslutningen bringer vi tre satser videre. Seniorgæld koster $k_D = \kd$ pct., hybridkapital $k_H = \kh$ pct.\ og egenkapital \kEMaal{} pct.\ ved målstrukturen, så hybridkapital er prissat tæt på gæld og klart billigere end egenkapital.
+Ørsteds WACC er ca.\ \waccMaal{} pct.\ efter skat i EUR med et spænd på \waccBetaLav{} til \waccBetaHoej{} pct. Risikoen er steget siden 2023, men stigningen er overvejende selskabsspecifik, og kapitalstrukturen har kun lille betydning for WACC, så længe betaen gearres konsistent op. Ørsteds diskonteringsrenter for USA ligger under vores estimat, mens aktiekursen peger mod den øvre del af spændet. Til hybridbeslutningen bringer vi tre satser videre. Seniorgæld koster $k_D = \kd$ pct., hybridkapital $k_H = \kh$ pct.\ og egenkapital \kEMaal{} pct.\ ved målstrukturen, så hybridkapital er prissat tæt på gæld og klart billigere end egenkapital.
