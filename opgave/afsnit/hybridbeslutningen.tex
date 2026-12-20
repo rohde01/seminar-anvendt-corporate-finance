@@ -1,6 +1,6 @@
 \section{Hybridbeslutningen}
 \label{sec:hybridbeslutning}
-\ansvarlig{Carl-Emil Rohde}
+\ansvarlig{Mathilde Gudbjørn Sanbeck}
 
 Afsnittet besvarer det tredje underspørgsmål. Hybriden på 600 mio.\ EUR kan indfries fra 9.\ september til 9.\ december 2027. Indfries den ikke, nulstilles kuponen til den 5-årige EUR-swaprente plus \marginNulstilling{} basispoint frem til december 2032, hvor marginen stiger med 25 basispoint. Vi sammenligner tre muligheder i perioden fra 2027 til 2032:
 \begin{enumerate}
@@ -11,10 +11,14 @@ Afsnittet besvarer det tredje underspørgsmål. Hybriden på 600 mio.\ EUR kan i
 Mulighederne sammenlignes på nutidsværdien af kuponerne og udstedelsesomkostningerne efter skat, på kreditnøgletallet fra afsnit~\ref{sec:kapitalstruktur} og på omdømmet på hybridmarkedet. Strømmene diskonteres med $k_H = \kh$ pct.\ fra afsnit~\ref{sec:hybridomkostning} og ikke med WACC, fordi det er finansieringsstrømme med samme risiko som hybriden.
 
 \subsection{Swaprenten og den nulstillede kupon}
+\label{sec:hybrid_swap}
+\ansvarlig[5.1em]{Carl-Emil Rohde}
 
 Forwardrenten for en 5-årig swap, der starter i december 2027, var \swapFemFwd{} pct.\ ved cut-off. Lader Ørsted hybriden løbe, bliver kuponen derfor ca.\ \kuponNulstillet{} pct. En ny hybrid og ny seniorgæld prissættes også over swaprenten, så den går ud af sammenligningen, og kun marginerne afgør beslutningen.
 
 \subsection{Prisen på en ny hybrid}
+\label{sec:hybrid_pris}
+\ansvarlig[5.1em]{Carl-Emil Rohde}
 
 Vi estimerer marginen på en ny hybrid med 5,25 år til første nulstilling på to måder.
 
@@ -33,10 +37,14 @@ Den anden metode bygger på Ørsteds egne hybrider. Deres I-spænd til nulstilli
 De to metoder giver et spænd fra \marginReg{} til \marginSek{} basispoint. Regressionen fanger ikke den selskabsspecifikke risiko, som markedet stadig lægger på Ørsted, mens den anden metode bygger på indikative kurser og en forlængelse ud over den længste hybrid. Vi bruger gennemsnittet på \marginNy{} basispoint som centralt estimat. Det ligger tæt på de \marginNulstilling{} basispoint ved nulstillingen, sådan som vi forventede.
 
 \subsection{Seniorgæld}
+\label{sec:hybrid_senior}
+\ansvarlig[5.1em]{Carl-Emil Rohde}
 
 Ørsteds seniorobligationer havde et I-spænd på \iSeniorFem{} basispoint ved fem års løbetid, så seniorgæld er ca.\ \seniorForskel{} basispoint billigere end en ny hybrid. Forskellen er prisen for efterstillingen og risikoen for udskudte kuponer og samtidig prisen for den halve egenkapitalandel.
 
 \subsection{Hvad forventer markedet?}
+\label{sec:hybrid_marked}
+\ansvarlig[5.1em]{Carl-Emil Rohde}
 
 Hybriden handles med et Z-spænd på \zNittenCall{} basispoint til call mod \zKurveCall{} basispoint på kurven for Ørsteds øvrige hybrider. Markedet prissætter den altså som et kort papir, der bliver indfriet, sådan som Ørsted selv skriver i emissionsprospektet \citep{orsted2025prospekt}. Forskellen mellem værdien ved indfrielse og ved nulstilling er dog kun ca.\ et kurspoint, så vi kan ikke udlede en præcis sandsynlighed for indfrielse.
 
