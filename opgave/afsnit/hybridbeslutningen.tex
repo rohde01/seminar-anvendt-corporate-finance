@@ -1,6 +1,6 @@
 \section{Hybridbeslutningen}
 \label{sec:hybridbeslutning}
-\ansvarlig{Mathilde Gudbjørn Sanbeck}
+\ansvarlig{Carl-Emil Rohde \ref{sec:hybrid_swap}--\ref{sec:hybrid_marked} og Mathilde Gudbjørn Sanbeck \ref{sec:hybrid_sammenligning}--\ref{sec:hybrid_regel}}
 
 Afsnittet besvarer det tredje underspørgsmål. Hybriden på 600 mio.\ EUR kan indfries fra 9.\ september til 9.\ december 2027. Indfries den ikke, nulstilles kuponen til den 5-årige EUR-swaprente plus \marginNulstilling{} basispoint frem til december 2032, hvor marginen stiger med 25 basispoint. Vi sammenligner tre muligheder i perioden fra 2027 til 2032:
 \begin{enumerate}
@@ -12,13 +12,11 @@ Mulighederne sammenlignes på nutidsværdien af kuponerne og udstedelsesomkostni
 
 \subsection{Swaprenten og den nulstillede kupon}
 \label{sec:hybrid_swap}
-\ansvarlig[5.1em]{Carl-Emil Rohde}
 
 Forwardrenten for en 5-årig swap, der starter i december 2027, var \swapFemFwd{} pct.\ ved cut-off. Lader Ørsted hybriden løbe, bliver kuponen derfor ca.\ \kuponNulstillet{} pct. En ny hybrid og ny seniorgæld prissættes også over swaprenten, så den går ud af sammenligningen, og kun marginerne afgør beslutningen.
 
 \subsection{Prisen på en ny hybrid}
 \label{sec:hybrid_pris}
-\ansvarlig[5.1em]{Carl-Emil Rohde}
 
 Vi estimerer marginen på en ny hybrid med 5,25 år til første nulstilling på to måder.
 
@@ -38,17 +36,16 @@ De to metoder giver et spænd fra \marginReg{} til \marginSek{} basispoint. Regr
 
 \subsection{Seniorgæld}
 \label{sec:hybrid_senior}
-\ansvarlig[5.1em]{Carl-Emil Rohde}
 
 Ørsteds seniorobligationer havde et I-spænd på \iSeniorFem{} basispoint ved fem års løbetid, så seniorgæld er ca.\ \seniorForskel{} basispoint billigere end en ny hybrid. Forskellen er prisen for efterstillingen og risikoen for udskudte kuponer og samtidig prisen for den halve egenkapitalandel.
 
 \subsection{Hvad forventer markedet?}
 \label{sec:hybrid_marked}
-\ansvarlig[5.1em]{Carl-Emil Rohde}
 
 Hybriden handles med et Z-spænd på \zNittenCall{} basispoint til call mod \zKurveCall{} basispoint på kurven for Ørsteds øvrige hybrider. Markedet prissætter den altså som et kort papir, der bliver indfriet, sådan som Ørsted selv skriver i emissionsprospektet \citep{orsted2025prospekt}. Forskellen mellem værdien ved indfrielse og ved nulstilling er dog kun ca.\ et kurspoint, så vi kan ikke udlede en præcis sandsynlighed for indfrielse.
 
 \subsection{Sammenligning af de tre muligheder}
+\label{sec:hybrid_sammenligning}
 
 Tabel~\ref{tab:hybrid_muligheder} samler resultatet. Nutidsværdien er pr.\ 9.\ december 2027 og omfatter kuponerne frem til 2032 efter skat og udstedelsesomkostninger på \omkHybrid{} pct.\ for en ny hybrid og \omkSenior{} pct.\ for seniorgæld.
 
@@ -86,6 +83,7 @@ Sagerne falder i to grupper. Alle \callsBankSund{} udeladte calls fra sunde udst
 For Ørsted peger det mod et tillæg over break-even. Ingen europæisk forsyningsvirksomhed i datasættet har undladt at indfri en hybrid, og alle selskaber, der har gjort det, var i problemer. Ørsted blev rekapitaliseret for et år siden, og en udeladt call vil sandsynligvis blive læst som et tegn på manglende adgang til kapital og ikke som en økonomisk vurdering som Santanders. Ørsted advarer desuden selv i prospektet om, at en udeladt call kan forringe egenkapitalandelen hos bureauerne.
 
 \subsection{Beslutningsregel}
+\label{sec:hybrid_regel}
 
 Resultaterne kan samles i en enkel regel. Lad $m$ være marginen på en ny hybrid og $\Delta$ tillægget på Ørsteds næste hybrider ved en udeladt call. Det betaler sig at lade hybriden løbe, hvis
 \begin{equation}
